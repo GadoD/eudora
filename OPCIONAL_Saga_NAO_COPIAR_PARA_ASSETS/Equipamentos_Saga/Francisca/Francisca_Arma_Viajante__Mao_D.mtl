@@ -1,0 +1,21 @@
+newmtl Francisca_Arma_Viajante__Mao_D_couro
+Kd 0.420 0.259 0.149
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl Francisca_Arma_Viajante__Mao_D_couro_esc
+Kd 0.247 0.153 0.094
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl Francisca_Arma_Viajante__Mao_D_osso
+Kd 0.847 0.812 0.706
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+

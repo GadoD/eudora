@@ -1,0 +1,236 @@
+using UnityEngine;
+
+// Comandos de administrador (F9 no jogo HTML). A UI chama ExecuteCommand()
+// com o texto digitado; o retorno é a mensagem para exibir.
+// /god /hpfixo /mana N /manamax N /dano N /danofisico N /danomagico N /cd N
+// /gold N /level N /xp N /spawn [tipo] [qtd] /boss [n] /bossall /elite
+// /lendario /max /manainfinita /infmana /revive /reviver /killall /matar
+// /unlock /dificuldade <modo> /castelo /ajuda
+public class AdminCommands : MonoBehaviour
+{
+    public static AdminCommands Instance;
+
+    public bool GodMode; // HP fixo (não toma dano)
+    public bool HpLock { get => GodMode; set => GodMode = value; }
+    public bool NoCooldown;
+    public bool InfiniteMana;
+    public float DamageMult = 1f;
+    public float PhysMult = 1f;
+    public float MagMult = 1f;
+    public float CooldownMult = 1f;
+
+    void Awake() { Instance = this; }
+
+    GameManager GM => GameManager.Instance;
+
+    public void ToggleGod()
+    {
+        GodMode = !GodMode;
+        if (GodMode && GM != null && GM.Party != null)
+            foreach (PlayerStats p in GM.Party)
+                if (p != null && !p.Dead) p.HealFull();
+    }
+
+    public void SetDamage(float mult) => DamageMult = Mathf.Clamp(mult, 0.5f, 5f);
+    public void SetPhys(float mult) => PhysMult = Mathf.Clamp(mult, 0.5f, 5f);
+    public void SetMag(float mult) => MagMult = Mathf.Clamp(mult, 0.5f, 5f);
+
+    public void SetCooldown(float mult)
+    {
+        NoCooldown = mult == 0f;
+        CooldownMult = mult == 0f ? 0f : Mathf.Clamp(mult, 0.1f, 3f);
+    }
+
+    public void ToggleInfiniteMana() => InfiniteMana = !InfiniteMana;
+
+    public void AddGold(int amount)
+    {
+        if (GM != null) GM.AddGold(amount);
+    }
+
+    public void AddLevels(int n)
+    {
+        if (GM != null && GM.Levels != null) GM.Levels.AddLevels(n);
+    }
+
+    // Nível 100, todas as habilidades no 10, todos os personagens liberados, +5000 ouro.
+    public void MaxAll()
+    {
+        if (GM == null || GM.Levels == null) return;
+        GM.Levels.SetLevel(100);
+        if (GM.Party != null)
+            foreach (PlayerStats p in GM.Party)
+                if (p != null) p.SkillLevels = new[] { 10, 10, 10, 10 };
+        GM.CheckUnlocks();
+        GM.AddGold(5000);
+        UiBridge.Toast("TUDO liberado: nível 100, personagens e habilidades no máximo!");
+    }
+
+    public void KillAllEnemies()
+    {
+        if (GM != null && GM.Spawner != null) GM.Spawner.KillAll(true);
+    }
+
+    public string ExecuteCommand(string raw)
+    {
+        string t = (raw ?? "").Trim();
+        if (t.Length == 0) return "";
+        string[] a = t.TrimStart('/').ToLowerInvariant().Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries);
+        if (a.Length == 0) return "";
+        string cmd = a[0];
+        float v = a.Length > 1 && float.TryParse(a[1], out float parsed) ? parsed : float.NaN;
+        bool hasV = !float.IsNaN(v);
+        GameManager gm = GM;
+        PlayerStats c = gm != null ? gm.ActivePlayer : null;
+
+        switch (cmd)
+        {
+            case "ajuda":
+            case "help":
+                return "/god /hpfixo /mana N /manamax N /dano N /danofisico N /danomagico N /cd N /gold N /level N /xp N /spawn [tipo] [qtd] /boss [n] /bossall /elite /lendario /max /manainfinita /revive /killall /unlock /dificuldade <modo> /castelo";
+
+            case "god":
+            case "hpfixo":
+                ToggleGod();
+                return "HP fixo: " + (GodMode ? "ON" : "OFF");
+
+            case "mana":
+                if (hasV && c != null)
+                {
+                    c.Mp = Mathf.Clamp(Mathf.RoundToInt(v), 0, c.MaxMp);
+                    return "Mana: " + c.Mp;
+                }
+                return "Uso: /mana N";
+
+            case "manamax":
+                if (hasV && gm != null && gm.Party != null)
+                {
+                    int nv = Mathf.Max(10, Mathf.RoundToInt(v));
+                    foreach (PlayerStats p in gm.Party)
+                        if (p != null) { p.BaseMaxMp = nv; p.RecalcMaxStats(gm.Levels != null ? gm.Levels.Level : 1); }
+                    return "Mana máxima: " + nv;
+                }
+                return "Uso: /manamax N";
+
+            case "dano":
+                if (hasV) { SetDamage(v); return "Dano x" + DamageMult.ToString("0.0"); }
+                return "Uso: /dano N (0.5–5)";
+
+            case "danofisico":
+                if (hasV) { SetPhys(v); return "Dano físico x" + PhysMult.ToString("0.0"); }
+                return "Uso: /danofisico N (0.5–5)";
+
+            case "danomagico":
+                if (hasV) { SetMag(v); return "Dano mágico x" + MagMult.ToString("0.0"); }
+                return "Uso: /danomagico N (0.5–5)";
+
+            case "cd":
+                if (hasV) { SetCooldown(v); return NoCooldown ? "Sem cooldown" : "Cooldown x" + CooldownMult.ToString("0.0"); }
+                return "Uso: /cd N (0 = sem cooldown)";
+
+            case "gold":
+                if (hasV) { AddGold(Mathf.RoundToInt(v)); return "Ouro: " + (gm != null ? gm.Gold : 0); }
+                return "Uso: /gold N";
+
+            case "level":
+                if (hasV && gm != null && gm.Levels != null)
+                {
+                    gm.Levels.SetLevel(Mathf.RoundToInt(v));
+                    return "Nível: " + gm.Levels.Level;
+                }
+                return "Uso: /level N (1–999)";
+
+            case "xp":
+                if (hasV && gm != null) { gm.GainXP(Mathf.RoundToInt(v)); return "XP ganho: " + Mathf.RoundToInt(v); }
+                return "Uso: /xp N";
+
+            case "spawn":
+                if (gm == null || gm.Spawner == null) return "Spawner indisponível";
+                if (a.Length > 1 && float.TryParse(a[1], out float nOnly))
+                {
+                    int made = gm.Spawner.SpawnMass(Mathf.RoundToInt(nOnly));
+                    return made + " monstro(s) invocado(s)";
+                }
+                if (a.Length > 1 && GameData.LoadMonsters() != null && GameData.LoadMonsters().GetMonster(a[1]) != null)
+                {
+                    int q = a.Length > 2 && int.TryParse(a[2], out int qq) ? qq : 1;
+                    int made = gm.Spawner.SpawnMass(q, a[1]);
+                    return made + " " + a[1] + "(s) invocado(s)";
+                }
+                {
+                    int made = gm.Spawner.SpawnMass(1);
+                    return made + " monstro(s) invocado(s)";
+                }
+
+            case "boss":
+                if (gm == null || gm.Bosses == null) return "BossManager indisponível";
+                {
+                    int n = a.Length > 1 && int.TryParse(a[1], out int bn) ? bn : 1;
+                    for (int i = 0; i < n; i++) gm.Bosses.SpawnNextBoss();
+                    return n + " boss(es) invocado(s)";
+                }
+
+            case "bossall":
+                if (gm != null && gm.Bosses != null) { gm.Bosses.SpawnAllBosses(); return "Todos os bosses invocados"; }
+                return "BossManager indisponível";
+
+            case "elite":
+                if (gm != null && gm.Spawner != null) { gm.Spawner.SpawnElite(5); return "5 monstros de elite (tier 3) invocados"; }
+                return "Spawner indisponível";
+
+            case "lendario":
+                if (gm != null && gm.Spawner != null) { gm.Spawner.SpawnLegendary(3); return "3 monstros lendários (tier 4) invocados"; }
+                return "Spawner indisponível";
+
+            case "max":
+                MaxAll();
+                return "TUDO liberado: nível 100, personagens e habilidades no máximo!";
+
+            case "manainfinita":
+            case "infmana":
+                ToggleInfiniteMana();
+                return "Mana infinita: " + (InfiniteMana ? "ON" : "OFF");
+
+            case "revive":
+            case "reviver":
+                if (gm != null)
+                {
+                    int n = gm.ReviveAllies(0.5f);
+                    return n > 0 ? ("✨ " + n + " aliado(s) revivido(s)!") : "Nenhum aliado caído";
+                }
+                return "GameManager indisponível";
+
+            case "killall":
+            case "matar":
+                KillAllEnemies();
+                return "Todos os monstros eliminados";
+
+            case "unlock":
+                if (gm != null && gm.Levels != null)
+                {
+                    gm.Levels.SetLevel(100);
+                    return "Todos os personagens liberados";
+                }
+                return "GameManager indisponível";
+
+            case "dificuldade":
+            case "diff":
+                if (gm != null && gm.Difficulty != null)
+                {
+                    string mode = a.Length > 1 ? a[1] : "normal";
+                    gm.Difficulty.SetDifficulty(mode, true); // admin pula a confirmação
+                    return "Dificuldade: " + DifficultySystem.ModeLabel(gm.Difficulty.CurrentMode);
+                }
+                return "DifficultySystem indisponível";
+
+            case "castelo":
+                if (gm != null)
+                    return "Castelo: " + gm.CastleKills + "/" + (gm.CastleNeedKills) + " monstros — baú " +
+                        (gm.CastleClaimed ? "já aberto" : gm.CastleReady ? "aberto! Vá até (0,-58)" : "trancado");
+                return "GameManager indisponível";
+
+            default:
+                return "Comando desconhecido: /" + cmd + " — digite /ajuda";
+        }
+    }
+}

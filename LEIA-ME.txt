@@ -1,0 +1,81 @@
+EUDORA (Vila do Paulo) — Unity v23 SPAWN GARANTIDO
+========================================
+
+O que é: projeto completo e atualizado, já configurado, com malha dos
+personagens corrigida, esqueleto corrigido e ARMAS SEPARADAS da malha.
+Inclui tudo da v21: 8 mapas com portais (E para entrar), ondas
+(monstros -> 3 semi-bosses -> chefão -> 15% de Monstro Lendário com
+5x o HP do chefão), builds, raridade, drops, loja de poderes, HUD
+simples, inventário simples, mapa grande (M) e ADM expandido (F9).
+
+INSTALAÇÃO (ordem exata)
+------------------------
+1. Crie um projeto Unity novo Universal 3D (ou use o atual).
+   Se for o atual: feche a Unity e apague a pasta Assets\Scripts antiga
+   inteira (evita classe duplicada de versão misturada).
+2. Extraia este ZIP FORA do projeto e copie a pasta Assets para a raiz
+   do projeto (ao lado de Packages e ProjectSettings). Confirme mesclar.
+   NÃO extraia dentro de Assets (vira Assets\Assets).
+   As pastas OPCIONAL_* ficam FORA do projeto — não copie para Assets.
+3. Abra a Unity, espere importar/compilar (Console sem erros vermelhos).
+4. Com o PLAY DESLIGADO: menu Destino Cruzado > Montar Tudo
+   (Personagens + Monstros + Mapa). Se o Play estiver ligado, aparece
+   um aviso — pare o Play e rode de novo.
+5. Abra Assets\Scenes\VilaDoPaulo.unity e aperte Play.
+   O jogo entra direto andando, sem painel inicial.
+
+SE NAO SPAWNAR NO MUNDO (v23)
+-----------------------------
+O spawn agora e garantido: Play em qualquer cena cria o jogador.
+1. Com o PLAY DESLIGADO, rode Destino Cruzado > Montar Tudo.
+2. Abra Assets\Scenes\VilaDoPaulo.unity (2 cliques) e aperte Play.
+   Voce nasce no circulo da fonte, com o aviso "Spawnou: Francisco
+   na fonte" na tela e no Console.
+3. Mesmo se der Play numa cena vazia (SampleScene), o jogo cria
+   sistemas, HUD, camera e chao de emergencia e spawna o grupo.
+   Para o mapa completo, use a cena VilaDoPaulo.
+4. Caiu do mundo ou travou? F9 > "Respawnar grupo na fonte"
+   (ou comando /respawn).
+5. Se ainda assim nao spawnar: screenshot do Console inteiro
+   (erros vermelhos com arquivo e linha) e manda para correcao.
+
+PERSONAGENS / ESQUELETO / ARMAS (v22)
+-------------------------------------
+- Malha limpa SEM arma: Assets\Models\Rig\<personagem>\<Osso>.obj
+- T-pose limpo p/ editar: Assets\Models\Limpos\<personagem>_Tpose_limpo.obj
+  (1,80 m, origem nos pés, grupos por parte do corpo)
+- Armas separadas: Assets\Models\Armas\*.obj (origem no cabo):
+  francisco_espada, francisco_escudo, thiago_espadao, paulo_violao,
+  francisca_cajado, timoteo_cajado, timoteo_livro, base_espada.
+- Esqueleto montado pelo Montar Tudo, rotações de repouso = identidade:
+  Quadril > Tronco > Pescoco > Cabeca
+  Braco_E/D > Antebraco > Mao > socket Arma_E/D
+  Coxa_E/D > Canela > Pe ; Capa ; Robe (Francisca/Timóteo)
+- Equipar/desequipar a arma principal no inventário mostra/esconde o
+  modelo da arma no socket.
+- Os FBX Saga antigos foram aposentados (esqueleto bugado: sem skinning,
+  escala em cm com medidas em m, arma embutida). Ficam na pasta
+  OPCIONAL_Saga_NAO_COPIAR_PARA_ASSETS, fora do projeto.
+- Como editar no Blender: Assets\Models\README-MODELOS.md
+
+CONTROLES
+---------
+WASD/setas andar · mouse câmera · Espaço pular · Shift correr
+1-6 trocar personagem · clique esquerdo ataque básico
+Q/E/R/F/G poderes (5 por personagem) · B build de poderes
+I ou Tab inventário · L loja (na taverna) · T teleporte · M mapa grande
+E entrar no portal · H abrir baú · F9 ADM · Esc fecha painel/solta cursor
+
+PASTAS
+------
+Assets\Scripts\00_Core, 01_Personagens, 02_Inimigos, 03_Habilidades,
+04_Sistemas, 05_Interface, 06_Admin, 07_Saga, Editor — nenhum .cs solto
+na raiz de Scripts. Admin só no 06_Admin\AdminPanel.cs (F9).
+
+HONESTIDADE
+-----------
+Não tenho Unity Editor aqui: a verificação foi estática (35 scripts,
+0 soltos, 1 UiBridge, 1 AdminPanel, sem classe duplicada, JSON válido,
+malhas válidas com normais, materiais completos). O teste de verdade é
+o seu Play. Se der erro no Console, mande print/texto com arquivo e
+linha que eu corrijo na hora.

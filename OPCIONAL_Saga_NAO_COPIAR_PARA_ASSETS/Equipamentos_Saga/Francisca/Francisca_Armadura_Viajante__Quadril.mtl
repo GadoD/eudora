@@ -1,0 +1,14 @@
+newmtl Francisca_Armadura_Viajante__Quadril_couro
+Kd 0.420 0.259 0.149
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl Francisca_Armadura_Viajante__Quadril_verde_luz
+Kd 0.435 0.878 0.541
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+

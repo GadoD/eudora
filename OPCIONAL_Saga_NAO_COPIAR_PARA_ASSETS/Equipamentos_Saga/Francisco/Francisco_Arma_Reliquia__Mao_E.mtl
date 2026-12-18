@@ -1,0 +1,14 @@
+newmtl Francisco_Arma_Reliquia__Mao_E_branco
+Kd 0.902 0.886 0.847
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl Francisco_Arma_Reliquia__Mao_E_dourado
+Kd 0.788 0.604 0.180
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+

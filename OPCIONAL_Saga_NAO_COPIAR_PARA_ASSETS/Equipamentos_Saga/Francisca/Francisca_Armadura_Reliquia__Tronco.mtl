@@ -1,0 +1,14 @@
+newmtl Francisca_Armadura_Reliquia__Tronco_dourado
+Kd 0.788 0.604 0.180
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl Francisca_Armadura_Reliquia__Tronco_verde_luz
+Kd 0.435 0.878 0.541
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+

@@ -1,0 +1,439 @@
+newmtl mat_00cfff
+Kd 0.000 0.812 1.000
+illum 1
+
+newmtl mat_0d060b
+Kd 0.051 0.024 0.043
+illum 1
+
+newmtl mat_0d1424
+Kd 0.051 0.078 0.141
+illum 1
+
+newmtl mat_111111
+Kd 0.067 0.067 0.067
+illum 1
+
+newmtl mat_111116
+Kd 0.067 0.067 0.086
+illum 1
+
+newmtl mat_120a1e
+Kd 0.071 0.039 0.118
+illum 1
+
+newmtl mat_121c33
+Kd 0.071 0.110 0.200
+illum 1
+
+newmtl mat_15151b
+Kd 0.082 0.082 0.106
+illum 1
+
+newmtl mat_17685c
+Kd 0.090 0.408 0.361
+illum 1
+
+newmtl mat_180a14
+Kd 0.094 0.039 0.078
+illum 1
+
+newmtl mat_180f28
+Kd 0.094 0.059 0.157
+illum 1
+
+newmtl mat_1a0a30
+Kd 0.102 0.039 0.188
+illum 1
+
+newmtl mat_1a1026
+Kd 0.102 0.063 0.149
+illum 1
+
+newmtl mat_1a1a22
+Kd 0.102 0.102 0.133
+illum 1
+
+newmtl mat_1a1a26
+Kd 0.102 0.102 0.149
+illum 1
+
+newmtl mat_1a2a10
+Kd 0.102 0.165 0.063
+illum 1
+
+newmtl mat_1b1b26
+Kd 0.106 0.106 0.149
+illum 1
+
+newmtl mat_1c2a4a
+Kd 0.110 0.165 0.290
+illum 1
+
+newmtl mat_1f7a6d
+Kd 0.122 0.478 0.427
+illum 1
+
+newmtl mat_241536
+Kd 0.141 0.082 0.212
+illum 1
+
+newmtl mat_241812
+Kd 0.141 0.094 0.071
+illum 1
+
+newmtl mat_249e8c
+Kd 0.141 0.620 0.549
+illum 1
+
+newmtl mat_2a0f1e
+Kd 0.165 0.059 0.118
+illum 1
+
+newmtl mat_2a1048
+Kd 0.165 0.063 0.282
+illum 1
+
+newmtl mat_2a1a10
+Kd 0.165 0.102 0.063
+illum 1
+
+newmtl mat_2a1a3a
+Kd 0.165 0.102 0.227
+illum 1
+
+newmtl mat_2a2a38
+Kd 0.165 0.165 0.220
+illum 1
+
+newmtl mat_2a3a1a
+Kd 0.165 0.227 0.102
+illum 1
+
+newmtl mat_2a3f6e
+Kd 0.165 0.247 0.431
+illum 1
+
+newmtl mat_2db39e
+Kd 0.176 0.702 0.620
+illum 1
+
+newmtl mat_2e8b57
+Kd 0.180 0.545 0.341
+illum 1
+
+newmtl mat_2f2f40
+Kd 0.184 0.184 0.251
+illum 1
+
+newmtl mat_33201c
+Kd 0.200 0.125 0.110
+illum 1
+
+newmtl mat_332a22
+Kd 0.200 0.165 0.133
+illum 1
+
+newmtl mat_33ff77
+Kd 0.200 1.000 0.467
+illum 1
+
+newmtl mat_3a1a34
+Kd 0.227 0.102 0.204
+illum 1
+
+newmtl mat_3a2a1a
+Kd 0.227 0.165 0.102
+illum 1
+
+newmtl mat_3a2a4a
+Kd 0.227 0.165 0.290
+illum 1
+
+newmtl mat_3a3a42
+Kd 0.227 0.227 0.259
+illum 1
+
+newmtl mat_3a3a46
+Kd 0.227 0.227 0.275
+illum 1
+
+newmtl mat_3b2a1a
+Kd 0.231 0.165 0.102
+illum 1
+
+newmtl mat_3b3b4f
+Kd 0.231 0.231 0.310
+illum 1
+
+newmtl mat_3b5a1a
+Kd 0.231 0.353 0.102
+illum 1
+
+newmtl mat_3cb371
+Kd 0.235 0.702 0.443
+illum 1
+
+newmtl mat_40e0ff
+Kd 0.251 0.878 1.000
+illum 1
+
+newmtl mat_40ff40
+Kd 0.251 1.000 0.251
+illum 1
+
+newmtl mat_40ff9a
+Kd 0.251 1.000 0.604
+illum 1
+
+newmtl mat_443a30
+Kd 0.267 0.227 0.188
+illum 1
+
+newmtl mat_4a0f28
+Kd 0.290 0.059 0.157
+illum 1
+
+newmtl mat_4a2a1a
+Kd 0.290 0.165 0.102
+illum 1
+
+newmtl mat_4a2a26
+Kd 0.290 0.165 0.149
+illum 1
+
+newmtl mat_4a2a6a
+Kd 0.290 0.165 0.416
+illum 1
+
+newmtl mat_4a2e14
+Kd 0.290 0.180 0.078
+illum 1
+
+newmtl mat_4a3320
+Kd 0.290 0.200 0.125
+illum 1
+
+newmtl mat_4a4a52
+Kd 0.290 0.290 0.322
+illum 1
+
+newmtl mat_4a7a3a
+Kd 0.290 0.478 0.227
+illum 1
+
+newmtl mat_4a7a9a
+Kd 0.290 0.478 0.604
+illum 1
+
+newmtl mat_4cd964
+Kd 0.298 0.851 0.392
+illum 1
+
+newmtl mat_5a2a2a
+Kd 0.353 0.165 0.165
+illum 1
+
+newmtl mat_5a3a1a
+Kd 0.353 0.227 0.102
+illum 1
+
+newmtl mat_5a3a2a
+Kd 0.353 0.227 0.165
+illum 1
+
+newmtl mat_5a5a62
+Kd 0.353 0.353 0.384
+illum 1
+
+newmtl mat_5a8a3a
+Kd 0.353 0.541 0.227
+illum 1
+
+newmtl mat_5a96bd
+Kd 0.353 0.588 0.741
+illum 1
+
+newmtl mat_5c4f42
+Kd 0.361 0.310 0.259
+illum 1
+
+newmtl mat_6a6a72
+Kd 0.416 0.416 0.447
+illum 1
+
+newmtl mat_6b4423
+Kd 0.420 0.267 0.137
+illum 1
+
+newmtl mat_6b4a2a
+Kd 0.420 0.290 0.165
+illum 1
+
+newmtl mat_6b5c4c
+Kd 0.420 0.361 0.298
+illum 1
+
+newmtl mat_777788
+Kd 0.467 0.467 0.533
+illum 1
+
+newmtl mat_78b13f
+Kd 0.471 0.694 0.247
+illum 1
+
+newmtl mat_7a5636
+Kd 0.478 0.337 0.212
+illum 1
+
+newmtl mat_7a5a50
+Kd 0.478 0.353 0.314
+illum 1
+
+newmtl mat_7a6a58
+Kd 0.478 0.416 0.345
+illum 1
+
+newmtl mat_7a7a82
+Kd 0.478 0.478 0.510
+illum 1
+
+newmtl mat_7a9a5a
+Kd 0.478 0.604 0.353
+illum 1
+
+newmtl mat_7ab8dd
+Kd 0.478 0.722 0.867
+illum 1
+
+newmtl mat_8a1030
+Kd 0.541 0.063 0.188
+illum 1
+
+newmtl mat_8a5a1a
+Kd 0.541 0.353 0.102
+illum 1
+
+newmtl mat_8a5a3a
+Kd 0.541 0.353 0.227
+illum 1
+
+newmtl mat_8a7a68
+Kd 0.541 0.478 0.408
+illum 1
+
+newmtl mat_8a8a80
+Kd 0.541 0.541 0.502
+illum 1
+
+newmtl mat_8a8a90
+Kd 0.541 0.541 0.565
+illum 1
+
+newmtl mat_9a8a7a
+Kd 0.604 0.541 0.478
+illum 1
+
+newmtl mat_9a9aa2
+Kd 0.604 0.604 0.635
+illum 1
+
+newmtl mat_9aa2b2
+Kd 0.604 0.635 0.698
+illum 1
+
+newmtl mat_a8d8f0
+Kd 0.659 0.847 0.941
+illum 1
+
+newmtl mat_aaa898
+Kd 0.667 0.659 0.596
+illum 1
+
+newmtl mat_b3122b
+Kd 0.702 0.071 0.169
+illum 1
+
+newmtl mat_c04aff
+Kd 0.753 0.290 1.000
+illum 1
+
+newmtl mat_c4c2b2
+Kd 0.769 0.761 0.698
+illum 1
+
+newmtl mat_c73e12
+Kd 0.780 0.243 0.071
+illum 1
+
+newmtl mat_cfd8c8
+Kd 0.812 0.847 0.784
+illum 1
+
+newmtl mat_d4a017
+Kd 0.831 0.627 0.090
+illum 1
+
+newmtl mat_d8b8e0
+Kd 0.847 0.722 0.878
+illum 1
+
+newmtl mat_d8d6c6
+Kd 0.847 0.839 0.776
+illum 1
+
+newmtl mat_dff4ff
+Kd 0.875 0.957 1.000
+illum 1
+
+newmtl mat_e65a1e
+Kd 0.902 0.353 0.118
+illum 1
+
+newmtl mat_e8d8d8
+Kd 0.910 0.847 0.847
+illum 1
+
+newmtl mat_e8e0c8
+Kd 0.910 0.878 0.784
+illum 1
+
+newmtl mat_e8e6d8
+Kd 0.910 0.902 0.847
+illum 1
+
+newmtl mat_f58a2a
+Kd 0.961 0.541 0.165
+illum 1
+
+newmtl mat_ff2222
+Kd 1.000 0.133 0.133
+illum 1
+
+newmtl mat_ff2244
+Kd 1.000 0.133 0.267
+illum 1
+
+newmtl mat_ff3355
+Kd 1.000 0.200 0.333
+illum 1
+
+newmtl mat_ff6a00
+Kd 1.000 0.416 0.000
+illum 1
+
+newmtl mat_ffaa00
+Kd 1.000 0.667 0.000
+illum 1
+
+newmtl mat_ffd23f
+Kd 1.000 0.824 0.247
+illum 1
+
+newmtl mat_ffe44d
+Kd 1.000 0.894 0.302
+illum 1
+
+newmtl mat_ffffff
+Kd 1.000 1.000 1.000
+illum 1

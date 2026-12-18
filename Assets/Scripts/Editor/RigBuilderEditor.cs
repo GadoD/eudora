@@ -57,6 +57,9 @@ public static class RigBuilderEditor
                 "Pare o Play antes de montar.\n\nClique no botao Play para sair do modo de jogo e rode Destino Cruzado > Montar Tudo de novo.", "Entendi");
             return;
         }
+        // v25: X Bot (Mixamo) e a base de rig dos 6; sem o FBX, cai
+        // para o rig limpo abaixo (fallback v22).
+        if (XBotBuilderEditor.TryBuildAll()) return;
         if (!System.IO.Directory.Exists("Assets/Prefabs"))
             AssetDatabase.CreateFolder("Assets", "Prefabs");
         EnsureFolder("Assets", "Resources");

@@ -307,9 +307,7 @@ public static class MapBuilderEditor
         if (EditorApplication.isPlaying)
         {
             EditorUtility.DisplayDialog("Vila do Paulo",
-                "Pare o Play antes de montar.
-
-Clique no botao Play para sair do modo de jogo e rode Destino Cruzado > Montar Tudo de novo.", "Entendi");
+                "Pare o Play antes de montar.\n\nClique no botao Play para sair do modo de jogo e rode Destino Cruzado > Montar Tudo de novo.", "Entendi");
             return;
         }
         Scene scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
@@ -604,9 +602,7 @@ Clique no botao Play para sair do modo de jogo e rode Destino Cruzado > Montar T
         if (EditorApplication.isPlaying)
         {
             EditorUtility.DisplayDialog("Vila do Paulo",
-                "Pare o Play antes de montar.
-
-Clique no botao Play para sair do modo de jogo e rode Destino Cruzado > Montar Tudo de novo.", "Entendi");
+                "Pare o Play antes de montar.\n\nClique no botao Play para sair do modo de jogo e rode Destino Cruzado > Montar Tudo de novo.", "Entendi");
             return;
         }
         // v22: FBX Saga é opcional (menu próprio) — padrão é o rig limpo.

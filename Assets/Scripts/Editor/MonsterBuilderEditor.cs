@@ -32,9 +32,7 @@ public static class MonsterBuilderEditor
         if (EditorApplication.isPlaying)
         {
             EditorUtility.DisplayDialog("Vila do Paulo",
-                "Pare o Play antes de montar.
-
-Clique no botao Play para sair do modo de jogo e rode Destino Cruzado > Montar Tudo de novo.", "Entendi");
+                "Pare o Play antes de montar.\n\nClique no botao Play para sair do modo de jogo e rode Destino Cruzado > Montar Tudo de novo.", "Entendi");
             return;
         }
         EnsureFolder("Assets", "Resources");

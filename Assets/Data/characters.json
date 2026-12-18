@@ -1,0 +1,1151 @@
+{
+  "startCharacter": "francisco",
+  "unlockEveryLevels": 5,
+  "characters": [
+    {
+      "id": "francisco",
+      "name": "Francisco",
+      "class": "Paladino",
+      "color": "#ffd040",
+      "hp": 125,
+      "mp": 90,
+      "speed": 5.4,
+      "damage": 9,
+      "start": [
+        0,
+        6
+      ],
+      "unlockLevel": 1,
+      "powers": [
+        {
+          "name": "Golpe Sagrado",
+          "dtype": "fisico",
+          "cost": 4,
+          "cooldown": 0.55,
+          "damage": 24,
+          "type": "melee",
+          "range": 3.1,
+          "knock": 1.5,
+          "arc": 0.2
+        },
+        {
+          "name": "Escudo da Fé",
+          "dtype": "magico",
+          "cost": 20,
+          "cooldown": 12,
+          "damage": 0,
+          "type": "shield",
+          "shield": 45,
+          "duration": 6,
+          "range": 12
+        },
+        {
+          "name": "Luz Curativa",
+          "dtype": "magico",
+          "cost": 22,
+          "cooldown": 9,
+          "damage": 0,
+          "type": "heal",
+          "healSelf": 38,
+          "healAllies": 24
+        },
+        {
+          "name": "Energia Espiritual",
+          "dtype": "magico",
+          "cost": 45,
+          "cooldown": 26,
+          "damage": 50,
+          "type": "aoe",
+          "range": 10,
+          "stun": 1.5,
+          "knock": 3,
+          "healSelf": 15
+        },
+        {
+          "name": "Julgamento Dourado",
+          "dtype": "magico",
+          "cost": 50,
+          "cooldown": 30,
+          "damage": 90,
+          "type": "aoe",
+          "range": 11,
+          "stun": 1.5,
+          "knock": 4,
+          "healSelf": 25
+        }
+      ]
+    },
+    {
+      "id": "thiago",
+      "name": "Thiago",
+      "class": "Guerreiro",
+      "color": "#ff5a4a",
+      "hp": 150,
+      "mp": 70,
+      "speed": 5.6,
+      "damage": 11,
+      "start": [
+        5.2,
+        3
+      ],
+      "unlockLevel": 5,
+      "powers": [
+        {
+          "name": "Soco Brutal",
+          "dtype": "fisico",
+          "cost": 4,
+          "cooldown": 0.5,
+          "damage": 26,
+          "type": "melee",
+          "range": 3.0,
+          "knock": 2,
+          "arc": 0.25
+        },
+        {
+          "name": "Investida",
+          "dtype": "fisico",
+          "cost": 14,
+          "cooldown": 5,
+          "damage": 0,
+          "type": "dash",
+          "distance": 8
+        },
+        {
+          "name": "Grito de Guerra",
+          "dtype": "fisico",
+          "cost": 18,
+          "cooldown": 14,
+          "damage": 0,
+          "type": "buff",
+          "damageMult": 1.6,
+          "duration": 8,
+          "range": 6,
+          "stun": 1
+        },
+        {
+          "name": "Força Sobre-humana",
+          "dtype": "fisico",
+          "cost": 40,
+          "cooldown": 30,
+          "damage": 40,
+          "type": "aoe",
+          "range": 7,
+          "knock": 6,
+          "resist": 0.25,
+          "duration": 6
+        },
+        {
+          "name": "Terremoto Vermelho",
+          "dtype": "fisico",
+          "cost": 38,
+          "cooldown": 28,
+          "damage": 80,
+          "type": "aoe",
+          "range": 9,
+          "stun": 2,
+          "knock": 6
+        }
+      ]
+    },
+    {
+      "id": "paulo",
+      "name": "Paulo",
+      "class": "Bardo",
+      "color": "#b07cff",
+      "hp": 90,
+      "mp": 110,
+      "speed": 6.0,
+      "damage": 6,
+      "start": [
+        5.2,
+        -3
+      ],
+      "unlockLevel": 10,
+      "powers": [
+        {
+          "name": "Acorde Sônico",
+          "dtype": "magico",
+          "cost": 8,
+          "cooldown": 0.6,
+          "damage": 18,
+          "type": "projectile",
+          "speed": 24,
+          "range": 26
+        },
+        {
+          "name": "Ritmo Hipnótico",
+          "dtype": "magico",
+          "cost": 18,
+          "cooldown": 6,
+          "damage": 10,
+          "type": "aoe",
+          "range": 8,
+          "slow": 4,
+          "stun": 0.8
+        },
+        {
+          "name": "Melodia Restauradora",
+          "dtype": "magico",
+          "cost": 22,
+          "cooldown": 10,
+          "damage": 0,
+          "type": "heal",
+          "healSelf": 32,
+          "healAllies": 20
+        },
+        {
+          "name": "Bug na Realidade",
+          "dtype": "magico",
+          "cost": 45,
+          "cooldown": 28,
+          "damage": 30,
+          "type": "aoe",
+          "range": 12,
+          "stun": 4
+        },
+        {
+          "name": "Sinfonia das Ilhas",
+          "dtype": "magico",
+          "cost": 48,
+          "cooldown": 32,
+          "damage": 65,
+          "type": "aoe",
+          "range": 13,
+          "stun": 2.5,
+          "slow": 4,
+          "healSelf": 20
+        }
+      ]
+    },
+    {
+      "id": "francisca",
+      "name": "Francisca",
+      "class": "Necromante",
+      "color": "#3fd070",
+      "hp": 95,
+      "mp": 110,
+      "speed": 5.8,
+      "damage": 7,
+      "start": [
+        0,
+        -6
+      ],
+      "unlockLevel": 15,
+      "powers": [
+        {
+          "name": "Bola de Sombra",
+          "dtype": "magico",
+          "cost": 7,
+          "cooldown": 0.6,
+          "damage": 21,
+          "type": "projectile",
+          "speed": 19,
+          "range": 26
+        },
+        {
+          "name": "Levantar Mortos",
+          "dtype": "magico",
+          "cost": 24,
+          "cooldown": 14,
+          "damage": 0,
+          "type": "summon",
+          "count": 2,
+          "duration": 14,
+          "strong": false
+        },
+        {
+          "name": "Passo nas Sombras",
+          "dtype": "magico",
+          "cost": 12,
+          "cooldown": 5,
+          "damage": 0,
+          "type": "blink",
+          "distance": 9
+        },
+        {
+          "name": "Vida ao Morto",
+          "dtype": "magico",
+          "cost": 50,
+          "cooldown": 32,
+          "damage": 0,
+          "type": "summon",
+          "count": 3,
+          "duration": 18,
+          "strong": true,
+          "range": 6,
+          "stun": 1.5
+        },
+        {
+          "name": "Chuva de Ossos",
+          "dtype": "magico",
+          "cost": 46,
+          "cooldown": 30,
+          "damage": 75,
+          "type": "aoe",
+          "range": 10,
+          "slow": 3,
+          "stun": 1
+        }
+      ]
+    },
+    {
+      "id": "timoteo",
+      "name": "Timóteo",
+      "class": "Mágico",
+      "color": "#c04aff",
+      "hp": 85,
+      "mp": 130,
+      "speed": 5.6,
+      "damage": 7,
+      "start": [
+        -5.2,
+        -3
+      ],
+      "unlockLevel": 20,
+      "powers": [
+        {
+          "name": "Raio Arcano",
+          "dtype": "magico",
+          "cost": 7,
+          "cooldown": 0.6,
+          "damage": 23,
+          "type": "projectile",
+          "speed": 32,
+          "range": 32,
+          "pierce": 1
+        },
+        {
+          "name": "Controle Mental",
+          "dtype": "magico",
+          "cost": 26,
+          "cooldown": 12,
+          "damage": 0,
+          "type": "charm",
+          "duration": 9,
+          "range": 14
+        },
+        {
+          "name": "Corrente Sombria",
+          "dtype": "magico",
+          "cost": 20,
+          "cooldown": 8,
+          "damage": 35,
+          "type": "aoe",
+          "range": 5,
+          "slow": 3
+        },
+        {
+          "name": "Reescrever Destino",
+          "dtype": "magico",
+          "cost": 55,
+          "cooldown": 40,
+          "damage": 0,
+          "type": "reviveAll",
+          "revivePct": 0.4
+        },
+        {
+          "name": "Meteoro Arcano",
+          "dtype": "magico",
+          "cost": 55,
+          "cooldown": 34,
+          "damage": 130,
+          "type": "aoe",
+          "range": 9,
+          "stun": 2,
+          "knock": 5
+        }
+      ]
+    },
+    {
+      "id": "base",
+      "name": "Herói Base",
+      "class": "Personalizado",
+      "color": "#e8e8e8",
+      "hp": 110,
+      "mp": 100,
+      "speed": 5.7,
+      "damage": 8,
+      "start": [
+        -5.2,
+        3
+      ],
+      "unlockLevel": 1,
+      "powers": [
+        {
+          "name": "Golpe Simples",
+          "dtype": "fisico",
+          "cost": 4,
+          "cooldown": 0.55,
+          "damage": 24,
+          "type": "melee",
+          "range": 3.1,
+          "knock": 1.5,
+          "arc": 0.2
+        },
+        {
+          "name": "Flecha de Luz",
+          "dtype": "magico",
+          "cost": 9,
+          "cooldown": 0.8,
+          "damage": 26,
+          "type": "projectile",
+          "speed": 28,
+          "range": 30
+        },
+        {
+          "name": "Escudo do Herói",
+          "dtype": "magico",
+          "cost": 18,
+          "cooldown": 12,
+          "damage": 0,
+          "type": "shield",
+          "shield": 50,
+          "duration": 6,
+          "range": 12
+        },
+        {
+          "name": "Cura Simples",
+          "dtype": "magico",
+          "cost": 20,
+          "cooldown": 10,
+          "damage": 0,
+          "type": "heal",
+          "healSelf": 40,
+          "healAllies": 25
+        },
+        {
+          "name": "Investida Heroica",
+          "dtype": "fisico",
+          "cost": 30,
+          "cooldown": 24,
+          "damage": 70,
+          "type": "aoe",
+          "range": 8,
+          "stun": 1.5,
+          "knock": 5
+        }
+      ]
+    }
+  ],
+  "pool": [
+    {
+      "name": "Acorde Sônico",
+      "dtype": "magico",
+      "cost": 8,
+      "cooldown": 0.6,
+      "damage": 18,
+      "type": "projectile",
+      "speed": 24,
+      "range": 26,
+      "from": "Paulo"
+    },
+    {
+      "name": "Ritmo Hipnótico",
+      "dtype": "magico",
+      "cost": 18,
+      "cooldown": 6,
+      "damage": 10,
+      "type": "aoe",
+      "range": 8,
+      "slow": 4,
+      "stun": 0.8,
+      "from": "Paulo"
+    },
+    {
+      "name": "Melodia Restauradora",
+      "dtype": "magico",
+      "cost": 22,
+      "cooldown": 10,
+      "damage": 0,
+      "type": "heal",
+      "healSelf": 32,
+      "healAllies": 20,
+      "from": "Paulo"
+    },
+    {
+      "name": "Bug na Realidade",
+      "dtype": "magico",
+      "cost": 45,
+      "cooldown": 28,
+      "damage": 30,
+      "type": "aoe",
+      "range": 12,
+      "stun": 4,
+      "from": "Paulo"
+    },
+    {
+      "name": "Soco Brutal",
+      "dtype": "fisico",
+      "cost": 4,
+      "cooldown": 0.5,
+      "damage": 26,
+      "type": "melee",
+      "range": 3.0,
+      "knock": 2,
+      "arc": 0.25,
+      "from": "Thiago"
+    },
+    {
+      "name": "Investida",
+      "dtype": "fisico",
+      "cost": 14,
+      "cooldown": 5,
+      "damage": 0,
+      "type": "dash",
+      "distance": 8,
+      "from": "Thiago"
+    },
+    {
+      "name": "Grito de Guerra",
+      "dtype": "fisico",
+      "cost": 18,
+      "cooldown": 14,
+      "damage": 0,
+      "type": "buff",
+      "damageMult": 1.6,
+      "duration": 8,
+      "range": 6,
+      "stun": 1,
+      "from": "Thiago"
+    },
+    {
+      "name": "Força Sobre-humana",
+      "dtype": "fisico",
+      "cost": 40,
+      "cooldown": 30,
+      "damage": 40,
+      "type": "aoe",
+      "range": 7,
+      "knock": 6,
+      "resist": 0.25,
+      "duration": 6,
+      "from": "Thiago"
+    },
+    {
+      "name": "Golpe Sagrado",
+      "dtype": "fisico",
+      "cost": 4,
+      "cooldown": 0.55,
+      "damage": 24,
+      "type": "melee",
+      "range": 3.1,
+      "knock": 1.5,
+      "arc": 0.2,
+      "from": "Francisco"
+    },
+    {
+      "name": "Escudo da Fé",
+      "dtype": "magico",
+      "cost": 20,
+      "cooldown": 12,
+      "damage": 0,
+      "type": "shield",
+      "shield": 45,
+      "duration": 6,
+      "range": 12,
+      "from": "Francisco"
+    },
+    {
+      "name": "Luz Curativa",
+      "dtype": "magico",
+      "cost": 22,
+      "cooldown": 9,
+      "damage": 0,
+      "type": "heal",
+      "healSelf": 38,
+      "healAllies": 24,
+      "from": "Francisco"
+    },
+    {
+      "name": "Energia Espiritual",
+      "dtype": "magico",
+      "cost": 45,
+      "cooldown": 26,
+      "damage": 50,
+      "type": "aoe",
+      "range": 10,
+      "stun": 1.5,
+      "knock": 3,
+      "healSelf": 15,
+      "from": "Francisco"
+    },
+    {
+      "name": "Bola de Sombra",
+      "dtype": "magico",
+      "cost": 7,
+      "cooldown": 0.6,
+      "damage": 21,
+      "type": "projectile",
+      "speed": 19,
+      "range": 26,
+      "from": "Francisca"
+    },
+    {
+      "name": "Levantar Mortos",
+      "dtype": "magico",
+      "cost": 24,
+      "cooldown": 14,
+      "damage": 0,
+      "type": "summon",
+      "count": 2,
+      "duration": 14,
+      "strong": false,
+      "from": "Francisca"
+    },
+    {
+      "name": "Passo nas Sombras",
+      "dtype": "magico",
+      "cost": 12,
+      "cooldown": 5,
+      "damage": 0,
+      "type": "blink",
+      "distance": 9,
+      "from": "Francisca"
+    },
+    {
+      "name": "Vida ao Morto",
+      "dtype": "magico",
+      "cost": 50,
+      "cooldown": 32,
+      "damage": 0,
+      "type": "summon",
+      "count": 3,
+      "duration": 18,
+      "strong": true,
+      "range": 6,
+      "stun": 1.5,
+      "from": "Francisca"
+    },
+    {
+      "name": "Raio Arcano",
+      "dtype": "magico",
+      "cost": 7,
+      "cooldown": 0.6,
+      "damage": 23,
+      "type": "projectile",
+      "speed": 32,
+      "range": 32,
+      "pierce": 1,
+      "from": "Timóteo"
+    },
+    {
+      "name": "Controle Mental",
+      "dtype": "magico",
+      "cost": 26,
+      "cooldown": 12,
+      "damage": 0,
+      "type": "charm",
+      "duration": 9,
+      "range": 14,
+      "from": "Timóteo"
+    },
+    {
+      "name": "Corrente Sombria",
+      "dtype": "magico",
+      "cost": 20,
+      "cooldown": 8,
+      "damage": 35,
+      "type": "aoe",
+      "range": 5,
+      "slow": 3,
+      "from": "Timóteo"
+    },
+    {
+      "name": "Reescrever Destino",
+      "dtype": "magico",
+      "cost": 55,
+      "cooldown": 40,
+      "damage": 0,
+      "type": "reviveAll",
+      "revivePct": 0.4,
+      "from": "Timóteo"
+    },
+    {
+      "name": "Chuva de Meteoros",
+      "dtype": "magico",
+      "cost": 40,
+      "cooldown": 24,
+      "damage": 50,
+      "type": "aoe",
+      "range": 9,
+      "stun": 1,
+      "from": "Nova"
+    },
+    {
+      "name": "Golpe Giratório",
+      "dtype": "fisico",
+      "cost": 20,
+      "cooldown": 8,
+      "damage": 30,
+      "type": "aoe",
+      "range": 5,
+      "knock": 4,
+      "from": "Nova"
+    },
+    {
+      "name": "Muralha de Pedra",
+      "dtype": "magico",
+      "cost": 25,
+      "cooldown": 14,
+      "damage": 0,
+      "type": "shield",
+      "shield": 60,
+      "duration": 6,
+      "range": 12,
+      "from": "Nova"
+    },
+    {
+      "name": "Lâmina Carmesim",
+      "dtype": "fisico",
+      "cost": 60,
+      "cooldown": 12,
+      "damage": 90,
+      "type": "melee",
+      "range": 3.2,
+      "knock": 3,
+      "arc": 0.3,
+      "from": "Nova"
+    },
+    {
+      "name": "Meteoro Ancestral",
+      "dtype": "magico",
+      "cost": 100,
+      "cooldown": 30,
+      "damage": 120,
+      "type": "aoe",
+      "range": 10,
+      "stun": 2,
+      "from": "Nova"
+    },
+    {
+      "name": "Vendaval Cortante",
+      "dtype": "fisico",
+      "cost": 45,
+      "cooldown": 10,
+      "damage": 45,
+      "type": "aoe",
+      "range": 7,
+      "knock": 5,
+      "from": "Nova"
+    },
+    {
+      "name": "Cura Divina",
+      "dtype": "magico",
+      "cost": 80,
+      "cooldown": 20,
+      "damage": 0,
+      "type": "heal",
+      "healSelf": 120,
+      "healAllies": 80,
+      "from": "Nova"
+    },
+    {
+      "name": "Prisão de Gelo",
+      "dtype": "magico",
+      "cost": 55,
+      "cooldown": 16,
+      "damage": 40,
+      "type": "aoe",
+      "range": 6,
+      "slow": 6,
+      "stun": 2,
+      "from": "Nova"
+    },
+    {
+      "name": "Fúria do Trovão",
+      "dtype": "magico",
+      "cost": 70,
+      "cooldown": 18,
+      "damage": 70,
+      "type": "aoe",
+      "range": 8,
+      "stun": 2,
+      "from": "Nova"
+    },
+    {
+      "name": "Golpe do Titã",
+      "dtype": "fisico",
+      "cost": 90,
+      "cooldown": 25,
+      "damage": 150,
+      "type": "melee",
+      "range": 3.4,
+      "knock": 8,
+      "arc": 0.3,
+      "from": "Nova"
+    },
+    {
+      "name": "Exército de Ossos",
+      "dtype": "magico",
+      "cost": 65,
+      "cooldown": 28,
+      "damage": 0,
+      "type": "summon",
+      "count": 4,
+      "duration": 18,
+      "strong": true,
+      "from": "Nova"
+    },
+    {
+      "name": "Teleporte Sombrio",
+      "dtype": "magico",
+      "cost": 30,
+      "cooldown": 6,
+      "damage": 0,
+      "type": "blink",
+      "distance": 14,
+      "from": "Nova"
+    },
+    {
+      "name": "Barreira Sagrada",
+      "dtype": "magico",
+      "cost": 50,
+      "cooldown": 16,
+      "damage": 0,
+      "type": "shield",
+      "shield": 100,
+      "duration": 6,
+      "range": 12,
+      "from": "Nova"
+    },
+    {
+      "name": "Chuva de Flechas de Luz",
+      "dtype": "magico",
+      "cost": 75,
+      "cooldown": 20,
+      "damage": 60,
+      "type": "projectile",
+      "speed": 30,
+      "range": 36,
+      "pierce": 3,
+      "from": "Nova"
+    },
+    {
+      "name": "Dança das Lâminas",
+      "dtype": "fisico",
+      "cost": 55,
+      "cooldown": 14,
+      "damage": 55,
+      "type": "aoe",
+      "range": 6,
+      "knock": 2,
+      "from": "Nova"
+    },
+    {
+      "name": "Rugido do Dragão",
+      "dtype": "fisico",
+      "cost": 85,
+      "cooldown": 22,
+      "damage": 80,
+      "type": "aoe",
+      "range": 9,
+      "knock": 5,
+      "from": "Nova"
+    },
+    {
+      "name": "Benção da Vida",
+      "dtype": "magico",
+      "cost": 95,
+      "cooldown": 26,
+      "damage": 0,
+      "type": "heal",
+      "healSelf": 150,
+      "healAllies": 100,
+      "from": "Nova"
+    },
+    {
+      "name": "Corrente de Raios",
+      "dtype": "magico",
+      "cost": 60,
+      "cooldown": 14,
+      "damage": 65,
+      "type": "aoe",
+      "range": 7,
+      "slow": 3,
+      "from": "Nova"
+    },
+    {
+      "name": "Punho de Ferro",
+      "dtype": "fisico",
+      "cost": 35,
+      "cooldown": 6,
+      "damage": 70,
+      "type": "melee",
+      "range": 3.0,
+      "knock": 4,
+      "arc": 0.25,
+      "from": "Nova"
+    },
+    {
+      "name": "Névoa Venenosa",
+      "dtype": "magico",
+      "cost": 40,
+      "cooldown": 12,
+      "damage": 35,
+      "type": "aoe",
+      "range": 8,
+      "slow": 5,
+      "from": "Nova"
+    },
+    {
+      "name": "Julgamento Final",
+      "dtype": "magico",
+      "cost": 120,
+      "cooldown": 40,
+      "damage": 150,
+      "type": "aoe",
+      "range": 12,
+      "stun": 3,
+      "from": "Nova"
+    },
+    {
+      "name": "Investida Selvagem",
+      "dtype": "fisico",
+      "cost": 30,
+      "cooldown": 8,
+      "damage": 0,
+      "type": "dash",
+      "distance": 8,
+      "from": "Nova"
+    },
+    {
+      "name": "Pacto de Sangue",
+      "dtype": "magico",
+      "cost": 110,
+      "cooldown": 35,
+      "damage": 0,
+      "type": "reviveAll",
+      "revivePct": 0.6,
+      "from": "Nova"
+    },
+    {
+      "name": "Corte Crescente",
+      "dtype": "fisico",
+      "cost": 10,
+      "cooldown": 2,
+      "damage": 42,
+      "type": "melee",
+      "range": 3.4,
+      "knock": 2,
+      "arc": 0.1,
+      "from": "Nova"
+    },
+    {
+      "name": "Flecha de Gelo",
+      "dtype": "magico",
+      "cost": 12,
+      "cooldown": 1.2,
+      "damage": 34,
+      "type": "projectile",
+      "speed": 30,
+      "range": 32,
+      "slow": 3,
+      "from": "Nova"
+    },
+    {
+      "name": "Lanca de Fogo",
+      "dtype": "magico",
+      "cost": 16,
+      "cooldown": 2,
+      "damage": 48,
+      "type": "projectile",
+      "speed": 28,
+      "range": 34,
+      "pierce": 2,
+      "from": "Nova"
+    },
+    {
+      "name": "Esfera Eletrica",
+      "dtype": "magico",
+      "cost": 18,
+      "cooldown": 3,
+      "damage": 40,
+      "type": "projectile",
+      "speed": 24,
+      "range": 30,
+      "stun": 1,
+      "from": "Nova"
+    },
+    {
+      "name": "Terremoto",
+      "dtype": "fisico",
+      "cost": 35,
+      "cooldown": 12,
+      "damage": 55,
+      "type": "aoe",
+      "range": 8,
+      "knock": 5,
+      "stun": 1,
+      "from": "Nova"
+    },
+    {
+      "name": "Tornado",
+      "dtype": "magico",
+      "cost": 38,
+      "cooldown": 14,
+      "damage": 50,
+      "type": "aoe",
+      "range": 8,
+      "knock": 6,
+      "slow": 2,
+      "from": "Nova"
+    },
+    {
+      "name": "Chuva Acida",
+      "dtype": "magico",
+      "cost": 32,
+      "cooldown": 11,
+      "damage": 45,
+      "type": "aoe",
+      "range": 9,
+      "slow": 4,
+      "from": "Nova"
+    },
+    {
+      "name": "Explosao Solar",
+      "dtype": "magico",
+      "cost": 55,
+      "cooldown": 18,
+      "damage": 85,
+      "type": "aoe",
+      "range": 9,
+      "stun": 1,
+      "from": "Nova"
+    },
+    {
+      "name": "Golpe Vampirico",
+      "dtype": "fisico",
+      "cost": 28,
+      "cooldown": 9,
+      "damage": 50,
+      "type": "aoe",
+      "range": 5,
+      "healSelf": 35,
+      "from": "Nova"
+    },
+    {
+      "name": "Aura de Espinhos",
+      "dtype": "magico",
+      "cost": 30,
+      "cooldown": 15,
+      "damage": 0,
+      "type": "shield",
+      "shield": 80,
+      "duration": 8,
+      "range": 12,
+      "from": "Nova"
+    },
+    {
+      "name": "Passo do Vento",
+      "dtype": "fisico",
+      "cost": 12,
+      "cooldown": 4,
+      "damage": 0,
+      "type": "dash",
+      "distance": 11,
+      "from": "Nova"
+    },
+    {
+      "name": "Salto Fantasma",
+      "dtype": "magico",
+      "cost": 18,
+      "cooldown": 6,
+      "damage": 0,
+      "type": "blink",
+      "distance": 12,
+      "from": "Nova"
+    },
+    {
+      "name": "Invocar Lobos",
+      "dtype": "magico",
+      "cost": 35,
+      "cooldown": 18,
+      "damage": 0,
+      "type": "summon",
+      "count": 3,
+      "duration": 16,
+      "strong": false,
+      "from": "Nova"
+    },
+    {
+      "name": "Guardioes de Pedra",
+      "dtype": "magico",
+      "cost": 70,
+      "cooldown": 30,
+      "damage": 0,
+      "type": "summon",
+      "count": 3,
+      "duration": 20,
+      "strong": true,
+      "from": "Nova"
+    },
+    {
+      "name": "Cura da Floresta",
+      "dtype": "magico",
+      "cost": 45,
+      "cooldown": 14,
+      "damage": 0,
+      "type": "heal",
+      "healSelf": 80,
+      "healAllies": 55,
+      "from": "Nova"
+    },
+    {
+      "name": "Renovacao",
+      "dtype": "magico",
+      "cost": 25,
+      "cooldown": 8,
+      "damage": 0,
+      "type": "heal",
+      "healSelf": 55,
+      "healAllies": 30,
+      "from": "Nova"
+    },
+    {
+      "name": "Domar Fera",
+      "dtype": "magico",
+      "cost": 35,
+      "cooldown": 16,
+      "damage": 0,
+      "type": "charm",
+      "duration": 12,
+      "range": 16,
+      "from": "Nova"
+    },
+    {
+      "name": "Furia Selvagem",
+      "dtype": "fisico",
+      "cost": 30,
+      "cooldown": 18,
+      "damage": 0,
+      "type": "buff",
+      "damageMult": 1.9,
+      "duration": 10,
+      "range": 7,
+      "stun": 1,
+      "from": "Nova"
+    },
+    {
+      "name": "Ultimo Suspiro",
+      "dtype": "magico",
+      "cost": 90,
+      "cooldown": 45,
+      "damage": 0,
+      "type": "reviveAll",
+      "revivePct": 0.5,
+      "from": "Nova"
+    },
+    {
+      "name": "Chuva de Estrelas",
+      "dtype": "magico",
+      "cost": 100,
+      "cooldown": 35,
+      "damage": 130,
+      "type": "aoe",
+      "range": 12,
+      "stun": 2,
+      "knock": 3,
+      "from": "Nova"
+    }
+  ]
+}

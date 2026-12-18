@@ -140,6 +140,9 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         if (AdminPanel.IsOpen || MapPanel.IsOpen) return;
+        // v24: painel aberto = mouse livre. Sem isto, clicar num item do
+        // inventario TRAVAVA o cursor (mouse sumia e nao mexia mais).
+        if (UIManager.Instance != null && UIManager.Instance.AnyPanelOpen()) return;
         GameManager gm = GameManager.Instance;
         if (gm != null && (gm.IsPaused || gm.IsGameOver)) return;
         if (Stats == null) Stats = GetComponent<PlayerStats>();
@@ -196,7 +199,7 @@ public class PlayerController : MonoBehaviour
         {
             float flyY = 0f;
             if (GameInput.KeyHeld(UnityEngine.InputSystem.Key.Space)) flyY = 8f;
-            if (GameInput.KeyHeld(UnityEngine.InputSystem.Key.LeftCtrl) || GameInput.KeyHeld(UnityEngine.InputSystem.Key.C)) flyY = -8f;
+            if (GameInput.KeyHeld(UnityEngine.InputSystem.Key.LeftCtrl)) flyY = -8f; // C abre Personagens
             _vy = flyY;
         }
         move.y = _vy;

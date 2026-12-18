@@ -54,6 +54,7 @@ public static class MonsterBuilderEditor
             GameObject inst = (GameObject)PrefabUtility.InstantiatePrefab(asset);
             if (inst == null) inst = Object.Instantiate(asset);
             inst.name = char.ToUpper(t[0]) + t.Substring(1);
+            ObjMaterialFix.Fix(inst, path); // v24: sem textura bugada/magenta
 
             // O runtime configura os campos; aqui só garantimos o componente.
             inst.AddComponent<EnemyAI>();

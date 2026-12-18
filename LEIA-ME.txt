@@ -1,4 +1,4 @@
-EUDORA (Vila do Paulo) — Unity v23 SPAWN GARANTIDO
+EUDORA (Vila do Paulo) — Unity v24 INVENTARIO + PERSONAGENS NA BASE
 ========================================
 
 O que é: projeto completo e atualizado, já configurado, com malha dos
@@ -7,6 +7,47 @@ Inclui tudo da v21: 8 mapas com portais (E para entrar), ondas
 (monstros -> 3 semi-bosses -> chefão -> 15% de Monstro Lendário com
 5x o HP do chefão), builds, raridade, drops, loja de poderes, HUD
 simples, inventário simples, mapa grande (M) e ADM expandido (F9).
+
+
+NOVIDADES v24
+-------------
+1) TEXTURAS/MATERIAIS AUDITADOS E CORRIGIDOS
+   Auditoria: 149 materiais usados nos .obj, TODOS definidos nos .mtl
+   (characters.mtl 46, monsters.mtl 110, cor no nome mat_RRGGBB e Kd
+   batendo com o nome). Nenhum material faltando. O bug era o material
+   IMPORTADO pela Unity: shader do pipeline errado (magenta/rosa no
+   URP) ou cinza padrao — em personagens (81 pecas de rig), armas (8)
+   e monstros (25, sem normais/UV no .obj). Correcao: Montar Tudo
+   atribui material proprio em Assets/Materials/Auto/mat_RRGGBB.mat
+   com shader certo + cor do nome, e em runtime MaterialAudit conserta
+   qualquer renderer quebrado (nunca magenta; loga 1x no Console).
+   F9 tem botao "Auditar/corrigir materiais (texturas)".
+   IMPORTANTE: rode Montar Tudo (Play desligado) para regenerar os
+   prefabs com os materiais novos.
+
+2) INVENTARIO: MOUSE E ARRASTAR
+   Bug corrigido: clicar num item travava o cursor (mouse sumia).
+   Agora com qualquer painel aberto o mouse fica visivel e livre.
+   - Clique: seleciona e mostra detalhes.
+   - 2 cliques ou botao direito: usa/equipa (mochila) ou guarda
+     na mochila (equipado).
+   - Arrastar e soltar: mochila->mochila troca de lugar;
+     mochila->slot equipado equipa (so o tipo certo);
+     equipado->mochila guarda/troca.
+   - Esc, I ou Tab fecham. Fechar volta a travar o mouse pro jogo.
+
+3) PERSONAGENS PARADOS NA BASE + ESCOLHA SEPARADA (tecla C)
+   Ninguem segue voce: quem nao esta ativo fica parado no circulo da
+   fonte, com nome flutuante (cadeado + nivel se bloqueado) e
+   invulneravel. Portal/teleporte leva SO o personagem ativo.
+   - Tecla C ou botao "Personagens" no HUD: cartoes dos 6.
+   - Liberacao por nivel: Francisco 1, Heroi Base 1, Thiago 5,
+     Paulo 10, Francisca 15, Timoteo 20. Ao liberar: aviso na tela.
+   - Selecionar (ou teclas 1-6, so liberados): voce comeca com ele
+     NA BASE e o anterior volta pra base e fica parado la.
+   - Se o ativo morrer: troca pro proximo vivo liberado na base;
+     se nao houver, renasce na base com 50% HP.
+   - F9 "Liberar tudo / Max" libera todos.
 
 INSTALAÇÃO (ordem exata)
 ------------------------

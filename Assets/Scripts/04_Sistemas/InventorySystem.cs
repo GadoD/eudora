@@ -204,4 +204,87 @@ public class InventorySystem : MonoBehaviour
         RefreshWeaponVisuals();
         return BuildItems.DisplayName(Items[empty]) + " guardado na mochila";
     }
+
+    // ---------- v24: arrastar e soltar ----------
+    // Slot equipado da UI: 0 Arma, 1 Capacete, 2 Peitoral, 3 Calcas,
+    // 4 Botas, 5 Amuleto, 6 Anel. Retorna o kind aceito nesse slot.
+    public static string KindForEquipUi(int uiSlot)
+    {
+        switch (uiSlot)
+        {
+            case 0: return "arma";
+            case 1: return "capacete";
+            case 2: return "armadura";
+            case 3: return "calcas";
+            case 4: return "botas";
+            case 5: return "amuleto";
+            case 6: return "anel";
+            default: return "";
+        }
+    }
+
+    string[] EquipArray(int uiSlot, out int slot)
+    {
+        if (uiSlot == 0) { slot = 0; return Weapons; }
+        if (uiSlot == 6) { slot = 1; return Weapons; }
+        slot = uiSlot - 1; return Armor;
+    }
+
+    public string EquippedAt(int uiSlot)
+    {
+        string[] arr = EquipArray(uiSlot, out int slot);
+        return slot >= 0 && slot < arr.Length ? arr[slot] : "";
+    }
+
+    // Mochila -> mochila: troca de lugar (itens iguais so trocam, sem stack).
+    public string MoveItem(int from, int to)
+    {
+        if (from < 0 || to < 0 || from >= Items.Length || to >= Items.Length || from == to) return "";
+        if (string.IsNullOrEmpty(Items[from])) return "";
+        string tmp = Items[to];
+        Items[to] = Items[from];
+        Items[from] = tmp ?? "";
+        return "Item movido";
+    }
+
+    // Mochila -> equipado (arrastar pra cima do slot): so aceita o tipo
+    // certo; o que estava equipado volta pro slot da mochila de origem.
+    public string EquipFromBag(int bagIndex, int uiSlot)
+    {
+        if (bagIndex < 0 || bagIndex >= Items.Length) return "";
+        string item = Items[bagIndex];
+        if (string.IsNullOrEmpty(item)) return "";
+        if (!BuildItems.TryParse(item, out BuildItemDef def, out int rar))
+            return "Esse item nao equipa";
+        if (def.kind != KindForEquipUi(uiSlot))
+            return "Slot errado: " + def.name + " nao vai ai";
+        string[] arr = EquipArray(uiSlot, out int slot);
+        string old = arr[slot];
+        arr[slot] = item;
+        Items[bagIndex] = old ?? "";
+        BuildItems.OnEquipChanged();
+        RefreshWeaponVisuals();
+        return "✅ " + BuildItems.DisplayName(item) + " equipado";
+    }
+
+    // Equipado -> mochila (arrastar pra um slot): troca se o item da
+    // mochila for do mesmo tipo; slot vazio so guarda.
+    public string UnequipToBag(int uiSlot, int bagIndex)
+    {
+        if (bagIndex < 0 || bagIndex >= Items.Length) return "";
+        string[] arr = EquipArray(uiSlot, out int slot);
+        if (slot < 0 || slot >= arr.Length || string.IsNullOrEmpty(arr[slot])) return "";
+        string bagItem = Items[bagIndex];
+        if (!string.IsNullOrEmpty(bagItem))
+        {
+            if (!BuildItems.TryParse(bagItem, out BuildItemDef def, out int rar) ||
+                def.kind != KindForEquipUi(uiSlot))
+                return "Slot ocupado por outro tipo de item";
+        }
+        Items[bagIndex] = arr[slot];
+        arr[slot] = bagItem ?? "";
+        BuildItems.OnEquipChanged();
+        RefreshWeaponVisuals();
+        return BuildItems.DisplayName(Items[bagIndex]) + " guardado na mochila";
+    }
 }

@@ -221,7 +221,9 @@ public class GameManager : MonoBehaviour
             stats.Setup(c);
             stats.Locked = Levels != null && Levels.Level < c.unlockLevel;
             if (go.GetComponent<SimpleCharacterAnimator>() == null && go.GetComponent<SagaCharacterAnimator>() == null) go.AddComponent<SimpleCharacterAnimator>();
+            MaterialAudit.FixHierarchy(go); // v24: textura bugada nunca magenta
             PlaceAtSpawn(go, c);
+            AddBaseLabel(stats); // v24: nome flutuante de quem espera na base
             Party.Add(stats);
             if (c.id == chars.startCharacter) startIndex = Party.Count - 1;
         }
@@ -264,6 +266,30 @@ public class GameManager : MonoBehaviour
         if (toFountain.sqrMagnitude > 0.01f)
             go.transform.rotation = Quaternion.LookRotation(toFountain.normalized, Vector3.up);
         ConfigureController(go);
+    }
+
+    // v24: rotulo com nome/classe/cadeado sobre quem esta parado na base.
+    static void AddBaseLabel(PlayerStats stats)
+    {
+        if (stats == null || stats.Data == null) return;
+        if (stats.transform.Find("RotuloBase") != null) return;
+        GameObject label = new GameObject("RotuloBase");
+        label.transform.SetParent(stats.transform, false);
+        label.transform.localPosition = new Vector3(0f, 2.25f, 0f);
+        TextMesh tm = label.AddComponent<TextMesh>();
+        tm.fontSize = 48; tm.characterSize = 0.11f;
+        tm.anchor = TextAnchor.MiddleCenter; tm.alignment = TextAlignment.Center;
+        label.AddComponent<ParkedLabel>().Stats = stats;
+    }
+
+    // v24: personagem nao-ativo fica PARADO na base (circulo da fonte),
+    // nao segue o jogador. Voltar pra base = posicao de spawn dele.
+    public void ParkAtBase(PlayerStats p)
+    {
+        if (p == null || p.Data == null) return;
+        PlaceAtSpawn(p.gameObject, p.Data);
+        SimpleCharacterAnimator anim = p.GetComponent<SimpleCharacterAnimator>();
+        if (anim != null) anim.SetMoving(false);
     }
 
     // F9 /respawn: grupo inteiro de volta ao circulo da fonte, vivo.
@@ -440,9 +466,18 @@ public class GameManager : MonoBehaviour
             return;
         }
         PlayerStats old = ActivePlayer;
-        if (old != null) SetHeroVisible(old, true);
+        if (old != null)
+        {
+            SetHeroVisible(old, true);
+            // v24: quem sai de cena volta pra base e fica parado la.
+            if (!old.Dead) ParkAtBase(old);
+        }
         ActiveIndex = i;
+        // v24: quem entra comeca NA BASE (circulo da fonte), nao onde
+        // o outro estava. Escolher personagem = trocar na base.
+        ParkAtBase(target);
         TransferController(old, target);
+        if (ActiveController != null) ActiveController.SnapCameraBehind();
         UpdatePlayerTags();
         UiBridge.OnPartyChanged();
         UiBridge.Toast(target.Data.name + " — " + target.Data.@class);
@@ -488,20 +523,25 @@ public class GameManager : MonoBehaviour
             UiBridge.OnPartyChanged();
             return;
         }
-        // Troca automática para o próximo vivo desbloqueado; game over só
-        // quando nenhum desbloqueado estiver vivo.
+        // v24: troca para o proximo vivo desbloqueado NA BASE; se nao
+        // houver nenhum, o proprio heroi renasce na base com 50% HP.
         for (int k = 1; k <= Party.Count; k++)
         {
             int i = (ActiveIndex + k) % Party.Count;
             if (Party[i] != null && !Party[i].Dead && !Party[i].Locked) { SwitchTo(i); return; }
         }
-        GameOver();
+        p.Revive(0.5f);
+        ParkAtBase(p);
+        if (ActiveController != null) ActiveController.SnapCameraBehind();
+        UiBridge.Toast("✨ " + p.Data.name + " renasceu na base com 50% do HP");
+        UiBridge.OnPartyChanged();
     }
 
     public bool ReviveAlly(PlayerStats stats, float pct)
     {
         if (stats == null || !stats.Dead || stats.Locked) return false;
         stats.Revive(pct);
+        if (stats != ActivePlayer) ParkAtBase(stats); // v24: revive na base
         UiBridge.OnPartyChanged();
         return true;
     }
@@ -511,7 +551,7 @@ public class GameManager : MonoBehaviour
         int n = 0;
         if (Party != null)
             foreach (PlayerStats p in Party)
-                if (p != null && p.Dead && !p.Locked) { p.Revive(pct); n++; }
+                if (p != null && p.Dead && !p.Locked) { p.Revive(pct); if (p != ActivePlayer) ParkAtBase(p); n++; }
         if (n > 0) UiBridge.OnPartyChanged();
         return n;
     }
@@ -536,6 +576,7 @@ public class GameManager : MonoBehaviour
             return false;
         }
         p.Revive(pct);
+        ParkAtBase(p); // v24: revivido espera na base
         UiBridge.Toast("✨ " + p.Data.name + " revivido com 50% do HP!");
         UiBridge.OnPartyChanged();
         return true;
@@ -718,7 +759,7 @@ public class GameManager : MonoBehaviour
             {
                 p.Locked = false;
                 changed = true;
-                UiBridge.Toast("🔓 Novo personagem liberado: " + p.Data.name + "!");
+                UiBridge.Toast("🔓 Novo personagem liberado: " + p.Data.name + " (tecla C)");
             }
         }
         if (changed) UiBridge.OnPartyChanged();

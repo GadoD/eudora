@@ -186,6 +186,14 @@ public class AdminPanel : MonoBehaviour
         AddButton("Fazer NOITE", () => WorldLife.Instance?.SetTimeOfDay(false));
         AddButton("Curar grupo inteiro", HealParty);
         AddButton("Respawnar grupo na fonte", () => GameManager.Instance?.RespawnPartyAtFountain());
+        AddButton("Auditar/corrigir materiais (texturas)", () =>
+        {
+            int n = 0;
+            foreach (Renderer r in FindObjectsByType<Renderer>(FindObjectsSortMode.None))
+                n += MaterialAudit.FixHierarchy(r.gameObject);
+            Toast("Materiais corrigidos: " + n + " (detalhes no Console)");
+            Debug.Log("[MaterialAudit] Auditoria manual F9: " + n + " materiais corrigidos.");
+        });
 
         _command = AddInput("/ajuda /tp gelo /miniboss /chefao /lendario /item lendario /voar /dia");
         AddButton("Rodar comando", RunCommand);

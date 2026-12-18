@@ -88,6 +88,7 @@ public class SpawnSystem : MonoBehaviour
             ? Instantiate(prefab, pos, Quaternion.identity)
             : CreatePlaceholder(type, data, pos);
         go.name = data.name + " (" + type + ")";
+        MaterialAudit.FixHierarchy(go); // v24: textura bugada nunca magenta
 
         EnemyAI ai = go.GetComponent<EnemyAI>();
         if (ai == null) ai = go.AddComponent<EnemyAI>();

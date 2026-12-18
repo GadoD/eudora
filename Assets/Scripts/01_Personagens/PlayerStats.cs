@@ -170,6 +170,9 @@ public class PlayerStats : MonoBehaviour
     public void TakeDamage(float amount)
     {
         if (Dead || amount <= 0f) return;
+        // v24: personagem parado na base e invulneravel (so o ativo luta).
+        GameManager gm0 = GameManager.Instance;
+        if (gm0 != null && gm0.ActivePlayer != null && gm0.ActivePlayer != this) return;
         if (AdminPanel.HpLock) { Hp = MaxHp; return; }
         if (InvulnT > 0f) return;
         GameManager gm = GameManager.Instance;

@@ -56,7 +56,10 @@ public class UIManager : MonoBehaviour
 
     // ---------- referências de UI ----------
     Font _font;
-    GameObject _panelShop, _panelBuild, _panelInventory, _panelDiff, _panelPause, _panelGameOver;
+    GameObject _panelShop, _panelBuild, _panelInventory, _panelDiff, _panelPause, _panelGameOver, _panelChars;
+    Button[] _charBtns = new Button[6];
+    Text[] _charInfo = new Text[6];
+    Image[] _charStrip = new Image[6];
     Text _nameText, _hpText, _mpText, _xpText, _goldText;
     Text _zoneText, _killsText, _diffBtnText, _shopGoldText, _gameOverText, _objectiveText, _buildSummaryText;
     Image _hpFill, _mpFill, _xpFill;
@@ -134,12 +137,15 @@ public class UIManager : MonoBehaviour
             if (_toasts[i].left <= 0f) { Destroy(_toasts[i].go); _toasts.RemoveAt(i); }
         }
 
+        // v24: com QUALQUER painel aberto o cursor fica visivel e livre.
+        if (AnyPanelOpen() && Cursor.lockState == CursorLockMode.Locked) UnlockCursor();
         if (AdminPanel.IsOpen || MapPanel.IsOpen) return;
         // ÚNICO lugar dos toggles L/B/I/Tab/Esc (GameManager NÃO deve repetir).
         if (GameInput.KeyDown(UnityEngine.InputSystem.Key.Escape)) { if (AnyPanelOpen()) HideAllPanels(); else UnlockCursor(); } // Esc solta o cursor p/ clicar no HUD; clique no jogo trava de novo
         if (GameInput.KeyDown(UnityEngine.InputSystem.Key.L)) { if (_panelShop.activeSelf) CloseShop(); else OpenShop(); }
         if (GameInput.KeyDown(UnityEngine.InputSystem.Key.Tab) || GameInput.KeyDown(UnityEngine.InputSystem.Key.I)) { if (_panelInventory.activeSelf) CloseInventory(); else OpenInventory(); }
         if (GameInput.KeyDown(UnityEngine.InputSystem.Key.B)) { if (_panelBuild.activeSelf) CloseBuild(); else OpenBuild(); }
+        if (GameInput.KeyDown(UnityEngine.InputSystem.Key.C)) { if (_panelChars.activeSelf) CloseChars(); else OpenChars(); }
 
         _hudTimer += Time.deltaTime;
         if (_hudTimer >= 0.15f) { _hudTimer = 0f; RefreshHud(); }
@@ -265,6 +271,7 @@ public class UIManager : MonoBehaviour
         if (_panelBuild != null) _panelBuild.SetActive(false);
         if (_panelInventory != null) _panelInventory.SetActive(false);
         if (_panelDiff != null) _panelDiff.SetActive(false);
+        if (_panelChars != null) _panelChars.SetActive(false);
         var gm = GameManager.Instance;
         if (gm != null && !gm.IsGameOver && !gm.IsPaused) LockCursor();
     }
@@ -299,6 +306,41 @@ public class UIManager : MonoBehaviour
         UnlockCursor();
     }
     public void CloseInventory() { _panelInventory.SetActive(false); if (!AnyPanelOpen()) LockCursorIfPlaying(); }
+
+    // v24: escolher personagem separadamente (tecla C). Quem nao esta
+    // ativo fica parado na base; selecionar troca o controle na base.
+    public void OpenChars()
+    {
+        HideAllPanels();
+        _panelChars.SetActive(true);
+        RefreshChars();
+        UnlockCursor();
+    }
+    public void CloseChars() { _panelChars.SetActive(false); if (!AnyPanelOpen()) LockCursorIfPlaying(); }
+
+    void RefreshChars()
+    {
+        GameManager gm = GameManager.Instance;
+        for (int i = 0; i < 6; i++)
+        {
+            if (_charBtns[i] == null) continue;
+            PlayerStats p = gm != null && gm.Party != null && i < gm.Party.Count ? gm.Party[i] : null;
+            _charBtns[i].gameObject.SetActive(p != null);
+            if (p == null) continue;
+            bool active = gm != null && i == gm.ActiveIndex;
+            if (_charStrip[i] != null) _charStrip[i].color = p.Locked ? new Color(0.35f, 0.35f, 0.38f) : ParseColor(p.Data);
+            if (_charInfo[i] != null)
+                _charInfo[i].text = (i + 1) + " · " + NameOf(p) + "\n" + (p.Data != null ? p.Data.@class : "") +
+                    "\nHP " + p.Hp + "/" + p.MaxHp +
+                    (p.Locked ? "\n🔒 Libera no nível " + (p.Data != null ? p.Data.unlockLevel : 0)
+                     : p.Dead ? "\n💀 Caído (reviva na Vila)"
+                     : active ? "\n▶ ATIVO" : "\nNa base — clique p/ jogar");
+            _charBtns[i].interactable = !p.Locked && !p.Dead && !active;
+            TintButton(_charBtns[i], active ? new Color(0.2f, 0.16f, 0.07f, 0.95f)
+                : p.Locked || p.Dead ? new Color(0.08f, 0.08f, 0.09f, 0.92f)
+                : new Color(0.13f, 0.12f, 0.2f, 0.95f));
+        }
+    }
 
     static string KindEmoji(string kind)
     {
@@ -368,7 +410,7 @@ public class UIManager : MonoBehaviour
                 _equipOutline[i].effectColor = empty ? new Color(0.35f, 0.35f, 0.4f, 0.8f) : BuildItems.EntryColor(entry);
                 _equipOutline[i].effectDistance = new Vector2(2f, 2f);
             }
-            if (_equipBtns[i] != null) _equipBtns[i].interactable = !empty;
+            if (_equipBtns[i] != null) _equipBtns[i].interactable = true; // v24: alvo de arrastar mesmo vazio
         }
 
         for (int i = 0; i < 20 && i < inv.Items.Length; i++)
@@ -437,12 +479,66 @@ public class UIManager : MonoBehaviour
             _buildSummaryText.text = "🧩 " + BuildItems.Summary();
     }
 
+
+    // ---------- v24: cliques e arrastar no inventario ----------
+    // kind 0 = mochila, 1 = equipado. Clique seleciona; 2 cliques ou
+    // botao direito usa/equipa (mochila) ou guarda (equipado).
+    public void OnSlotClicked(int kind, int index, bool rightButton, int clickCount)
+    {
+        GameManager gm = GameManager.Instance;
+        InventorySystem inv = gm != null ? gm.Inventory : null;
+        if (inv == null) return;
+        UnlockCursor(); // clicar em slot NUNCA trava/esconde o mouse
+        if (kind == 0)
+        {
+            SelectItem(index);
+            if ((rightButton || clickCount >= 2) && !string.IsNullOrEmpty(inv.Items[index]))
+            {
+                string msg = inv.UseItem(index, gm.ActivePlayer);
+                if (!string.IsNullOrEmpty(msg)) Toast(msg);
+                RefreshInventory(); RefreshHud();
+            }
+        }
+        else if (rightButton || clickCount >= 2)
+        {
+            string msg = index == 0 ? inv.UnequipWeapon(0)
+                : index == 6 ? inv.UnequipWeapon(1) : inv.UnequipArmor(index - 1);
+            if (!string.IsNullOrEmpty(msg)) Toast(msg);
+            RefreshInventory(); RefreshHud();
+        }
+    }
+
+    public string SlotEntryText(int kind, int index)
+    {
+        InventorySystem inv = GameManager.Instance != null ? GameManager.Instance.Inventory : null;
+        if (inv == null) return "";
+        string entry = kind == 0
+            ? (index >= 0 && index < inv.Items.Length ? inv.Items[index] : "")
+            : inv.EquippedAt(index);
+        return string.IsNullOrEmpty(entry) ? "" : ShortName(entry);
+    }
+
+    public void OnSlotDrop(int fromKind, int fromIndex, int toKind, int toIndex)
+    {
+        GameManager gm = GameManager.Instance;
+        InventorySystem inv = gm != null ? gm.Inventory : null;
+        if (inv == null) return;
+        string msg = "";
+        if (fromKind == 0 && toKind == 0) { msg = inv.MoveItem(fromIndex, toIndex); _selectedItem = toIndex; }
+        else if (fromKind == 0 && toKind == 1) msg = inv.EquipFromBag(fromIndex, toIndex);
+        else if (fromKind == 1 && toKind == 0) msg = inv.UnequipToBag(fromIndex, toIndex);
+        if (!string.IsNullOrEmpty(msg)) Toast(msg);
+        RefreshInventory(); RefreshHud();
+        UnlockCursor();
+    }
+
     public bool AnyPanelOpen()
     {
         return (_panelShop != null && _panelShop.activeSelf)
             || (_panelBuild != null && _panelBuild.activeSelf)
             || (_panelInventory != null && _panelInventory.activeSelf)
-            || (_panelDiff != null && _panelDiff.activeSelf);
+            || (_panelDiff != null && _panelDiff.activeSelf)
+            || (_panelChars != null && _panelChars.activeSelf);
     }
 
     public void TryCastSlot(int i)
@@ -824,6 +920,7 @@ public class UIManager : MonoBehaviour
         BuildShopPanel();
         BuildBuildPanel();
         BuildInventoryPanel();
+        BuildCharsPanel();
         BuildDifficultyPanel();
         BuildPausePanel();
         BuildGameOverPanel();
@@ -1044,7 +1141,7 @@ public class UIManager : MonoBehaviour
         RectTransform prt = panel.AddComponent<RectTransform>();
         prt.anchorMin = new Vector2(1f, 1f); prt.anchorMax = new Vector2(1f, 1f);
         prt.pivot = new Vector2(1f, 1f);
-        prt.anchoredPosition = new Vector2(-16f, -196f); prt.sizeDelta = new Vector2(304f, 172f);
+        prt.anchoredPosition = new Vector2(-16f, -196f); prt.sizeDelta = new Vector2(304f, 216f);
         panel.AddComponent<Image>().color = new Color(0.05f, 0.05f, 0.09f, 0.92f);
         Outline pOutline = panel.AddComponent<Outline>();
         pOutline.effectColor = new Color(0.85f, 0.65f, 0.2f, 0.9f);
@@ -1068,6 +1165,11 @@ public class UIManager : MonoBehaviour
         RectTL(diff.gameObject, 8f, 126f, 288f, 38f);
         TintButton(diff, new Color(0.16f, 0.13f, 0.26f, 0.95f));
         _diffBtnText = diff.GetComponentInChildren<Text>();
+
+        Button chars = AddButton(panel, "CharsBtn", "👥 Personagens C", 14, () =>
+        { if (_panelChars.activeSelf) CloseChars(); else OpenChars(); });
+        RectTL(chars.gameObject, 8f, 170f, 288f, 38f);
+        TintButton(chars, new Color(0.16f, 0.13f, 0.26f, 0.95f));
     }
 
     void OnHudButton(int idx)
@@ -1225,7 +1327,7 @@ public class UIManager : MonoBehaviour
         RectTL(sort.gameObject, 924f, 56f, 140f, 38f);
         TintButton(sort, new Color(0.16f, 0.13f, 0.26f, 0.95f));
 
-        Text equipTitle = AddText(box, "EquipTitulo", "Equipado (clique para guardar na mochila)", 16, Color.white);
+        Text equipTitle = AddText(box, "EquipTitulo", "Equipado (arraste p/ mochila p/ guardar; 2 cliques tambem)", 16, Color.white);
         RectTL(equipTitle.gameObject, 16f, 96f, 520f, 24f);
         equipTitle.fontStyle = FontStyle.Bold;
 
@@ -1233,15 +1335,9 @@ public class UIManager : MonoBehaviour
         for (int i = 0; i < 7; i++)
         {
             int slot = i;
-            Button b = AddButton(box, "Equip" + i, "", 13, () =>
-            {
-                InventorySystem inv = GameManager.Instance?.Inventory;
-                if (inv == null) return;
-                string msg = slot == 0 ? inv.UnequipWeapon(0)
-                    : slot == 6 ? inv.UnequipWeapon(1) : inv.UnequipArmor(slot - 1);
-                if (!string.IsNullOrEmpty(msg)) Toast(msg);
-                RefreshInventory();
-            });
+            Button b = AddButton(box, "Equip" + i, "", 13, null);
+            InventoryDragSlot ds = b.gameObject.AddComponent<InventoryDragSlot>();
+            ds.Owner = this; ds.Kind = 1; ds.Index = slot; // 1 = equipado
             RectTL(b.gameObject, 12f + i * 152f, 124f, 144f, 96f);
             TintButton(b, new Color(0.13f, 0.12f, 0.2f, 0.92f));
             _equipBtns[i] = b;
@@ -1256,14 +1352,16 @@ public class UIManager : MonoBehaviour
             RectTL(_equipName[i].gameObject, 4f, 60f, 136f, 34f);
         }
 
-        Text bagTitle = AddText(box, "MochilaTitulo", "Mochila — 20 slots", 16, Color.white);
+        Text bagTitle = AddText(box, "MochilaTitulo", "Mochila — 20 slots (arraste p/ mover/equipar)", 16, Color.white);
         RectTL(bagTitle.gameObject, 16f, 232f, 300f, 24f);
         bagTitle.fontStyle = FontStyle.Bold;
 
         for (int i = 0; i < 20; i++)
         {
             int slot = i;
-            Button b = AddButton(box, "Item" + i, "", 12, () => SelectItem(slot));
+            Button b = AddButton(box, "Item" + i, "", 12, null);
+            InventoryDragSlot ds = b.gameObject.AddComponent<InventoryDragSlot>();
+            ds.Owner = this; ds.Kind = 0; ds.Index = slot; // 0 = mochila
             RectTL(b.gameObject, 12f + (i % 5) * 126f, 260f + (i / 5) * 100f, 118f, 92f);
             TintButton(b, new Color(0.13f, 0.12f, 0.2f, 0.92f));
             _itemBtns[i] = b;
@@ -1318,6 +1416,42 @@ public class UIManager : MonoBehaviour
         _buildSummaryText.fontStyle = FontStyle.Bold;
         Button close = AddButton(box, "FecharInv", "Fechar (Tab ou I)", 15, () => CloseInventory());
         RectTL(close.gameObject, 900f, 664f, 168f, 42f);
+    }
+
+    void BuildCharsPanel()
+    {
+        _panelChars = CreatePanelRoot("PanelChars", new Vector2(980f, 520f));
+        GameObject box = PanelBox(_panelChars);
+        AddPanelHeader(box, "👥 Personagens — escolha quem jogar (C)", () => CloseChars());
+        Text info = AddText(box, "Info",
+            "Quem nao esta ativo fica parado na base (circulo da fonte), nao segue voce. " +
+            "Ao selecionar, voce comeca com ele na base e o anterior volta pra base.",
+            15, new Color(0.9f, 0.9f, 0.9f));
+        RectTL(info.gameObject, 16f, 60f, 940f, 44f);
+        for (int i = 0; i < 6; i++)
+        {
+            int idx = i;
+            Button b = AddButton(box, "CharCard" + i, "", 14, () =>
+            {
+                GameManager gm = GameManager.Instance;
+                if (gm == null) return;
+                gm.SwitchTo(idx);
+                RefreshChars();
+                RefreshHud();
+            });
+            RectTL(b.gameObject, 16f + (i % 3) * 322f, 116f + (i / 3) * 176f, 308f, 160f);
+            TintButton(b, new Color(0.13f, 0.12f, 0.2f, 0.95f));
+            _charBtns[i] = b;
+            GameObject strip = GO("Faixa", b.transform);
+            _charStrip[i] = strip.AddComponent<Image>();
+            _charStrip[i].raycastTarget = false;
+            RectTL(strip, 0f, 0f, 308f, 14f);
+            _charInfo[i] = AddText(b.gameObject, "Info", "", 17, Color.white, TextAnchor.MiddleCenter);
+            RectTL(_charInfo[i].gameObject, 8f, 22f, 292f, 130f);
+            _charInfo[i].fontStyle = FontStyle.Bold;
+        }
+        Button close = AddButton(box, "FecharChars", "Fechar (C ou Esc)", 15, () => CloseChars());
+        RectTL(close.gameObject, 796f, 464f, 168f, 42f);
     }
 
     void BuildDifficultyPanel()
@@ -1895,5 +2029,82 @@ public class UIManager : MonoBehaviour
         }
         _mmTex.SetPixels32(_mmPixels);
         _mmTex.Apply();
+    }
+}
+
+// v24: arrastar e soltar nos slots do inventario, com fantasma seguindo
+// o mouse. Clique simples seleciona; 2 cliques/direito usa/equipa/guarda.
+public class InventoryDragSlot : MonoBehaviour,
+    IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler
+{
+    public UIManager Owner;
+    public int Kind;  // 0 mochila, 1 equipado
+    public int Index;
+    GameObject _ghost;
+    bool _dragging;
+
+    public void OnPointerClick(PointerEventData e)
+    {
+        if (_dragging || Owner == null) return;
+        Owner.OnSlotClicked(Kind, Index,
+            e.button == PointerEventData.InputButton.Right, e.clickCount);
+    }
+
+    public void OnBeginDrag(PointerEventData e)
+    {
+        if (Owner == null) return;
+        string label = Owner.SlotEntryText(Kind, Index);
+        if (string.IsNullOrEmpty(label)) return;
+        _dragging = true;
+        Canvas canvas = GetComponentInParent<Canvas>();
+        _ghost = new GameObject("Arrastando", typeof(RectTransform), typeof(Image));
+        _ghost.transform.SetParent(canvas != null ? canvas.transform : transform, false);
+        _ghost.transform.SetAsLastSibling();
+        Image img = _ghost.GetComponent<Image>();
+        img.color = new Color(0.2f, 0.16f, 0.07f, 0.92f);
+        img.raycastTarget = false;
+        RectTransform rt = _ghost.GetComponent<RectTransform>();
+        rt.sizeDelta = new Vector2(130f, 54f);
+        GameObject tg = new GameObject("Texto", typeof(RectTransform));
+        tg.transform.SetParent(_ghost.transform, false);
+        Text t = tg.AddComponent<Text>();
+        t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        t.text = label; t.fontSize = 14; t.color = Color.white;
+        t.alignment = TextAnchor.MiddleCenter; t.raycastTarget = false;
+        RectTransform trt = tg.GetComponent<RectTransform>();
+        trt.anchorMin = Vector2.zero; trt.anchorMax = Vector2.one;
+        trt.offsetMin = Vector2.zero; trt.offsetMax = Vector2.zero;
+        MoveGhost(e);
+    }
+
+    public void OnDrag(PointerEventData e) { if (_ghost != null) MoveGhost(e); }
+
+    void MoveGhost(PointerEventData e)
+    {
+        Canvas canvas = GetComponentInParent<Canvas>();
+        RectTransform canvasRt = canvas != null ? canvas.GetComponent<RectTransform>() : null;
+        if (canvasRt != null && RectTransformUtility.ScreenPointToLocalPointInRectangle(
+                canvasRt, e.position, e.pressEventCamera, out Vector2 local))
+            _ghost.GetComponent<RectTransform>().anchoredPosition = local;
+    }
+
+    public void OnEndDrag(PointerEventData e)
+    {
+        if (_ghost != null) Destroy(_ghost);
+        _ghost = null;
+        if (!_dragging || Owner == null) { _dragging = false; return; }
+        _dragging = false;
+        // Acha o slot sob o mouse (o fantasma nao bloqueia raycast).
+        var results = new System.Collections.Generic.List<RaycastResult>();
+        EventSystem.current.RaycastAll(e, results);
+        foreach (RaycastResult r in results)
+        {
+            InventoryDragSlot target = r.gameObject.GetComponentInParent<InventoryDragSlot>();
+            if (target != null && target != this)
+            {
+                Owner.OnSlotDrop(Kind, Index, target.Kind, target.Index);
+                return;
+            }
+        }
     }
 }

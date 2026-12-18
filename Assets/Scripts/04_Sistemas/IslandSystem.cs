@@ -618,33 +618,26 @@ public class IslandSystem : MonoBehaviour
             Teleport(near.Dest);
     }
 
-    // Teleporta o grupo inteiro (formação em círculo no ponto de chegada).
+    // v24: teleporta SO o personagem ativo. Os outros ficam parados
+    // na base (circulo da fonte), nao seguem pelo portal.
     public void Teleport(string mapId)
     {
         GameManager gm = GameManager.Instance;
-        if (gm == null || gm.Party == null) return;
+        if (gm == null || gm.ActivePlayer == null) return;
         ClearPortalPrompt();
         Vector3 dest = Islands.SpawnPoint(mapId);
         Vector3 center = mapId == "vila" ? Vector3.zero : Islands.Get(mapId).center;
-        for (int i = 0; i < gm.Party.Count; i++)
-        {
-            PlayerStats p = gm.Party[i];
-            if (p == null) continue;
-            float a = i / (float)Mathf.Max(1, gm.Party.Count) * Mathf.PI * 2f;
-            Vector3 offset = i == gm.ActiveIndex ? Vector3.zero
-                : new Vector3(Mathf.Cos(a) * 3f, 0f, Mathf.Sin(a) * 3f);
-            CharacterController cc = p.GetComponent<CharacterController>();
-            if (cc != null) cc.enabled = false;
-            p.transform.position = dest + offset;
-            if (cc != null) cc.enabled = true;
-            // Grupo chega olhando para o centro do mapa.
-            Vector3 toCenter = center - p.transform.position; toCenter.y = 0f;
-            if (toCenter.sqrMagnitude > 0.01f)
-                p.transform.rotation = Quaternion.LookRotation(toCenter.normalized);
-            if (CombatSystem.Instance != null)
-                CombatSystem.Instance.SpawnRingFx(dest + offset, 2.4f,
-                    mapId == "vila" ? new Color(0.4f, 0.95f, 0.5f) : Islands.Get(mapId).color, 0.7f);
-        }
+        PlayerStats p = gm.ActivePlayer;
+        CharacterController cc = p.GetComponent<CharacterController>();
+        if (cc != null) cc.enabled = false;
+        p.transform.position = dest;
+        if (cc != null) cc.enabled = true;
+        Vector3 toCenter = center - p.transform.position; toCenter.y = 0f;
+        if (toCenter.sqrMagnitude > 0.01f)
+            p.transform.rotation = Quaternion.LookRotation(toCenter.normalized);
+        if (CombatSystem.Instance != null)
+            CombatSystem.Instance.SpawnRingFx(dest, 2.4f,
+                mapId == "vila" ? new Color(0.4f, 0.95f, 0.5f) : Islands.Get(mapId).color, 0.7f);
         _cooldown = 2.5f;
         if (gm.ActiveController != null) gm.ActiveController.SnapCameraBehind();
         UiBridge.Toast("🌀 " + Islands.MapName(mapId));

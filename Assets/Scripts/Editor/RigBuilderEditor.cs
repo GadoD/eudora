@@ -112,6 +112,7 @@ public static class RigBuilderEditor
                 inst.transform.localPosition = Vector3.zero;
                 inst.transform.localRotation = Quaternion.identity;
                 inst.transform.localScale = Vector3.one;
+                ObjMaterialFix.Fix(inst, path); // v24: sem textura bugada/magenta
                 StripColliders(inst);
             }
 
@@ -134,6 +135,7 @@ public static class RigBuilderEditor
                 inst.transform.localPosition = w.Pos;
                 inst.transform.localRotation = Quaternion.identity;
                 inst.transform.localScale = Vector3.one;
+                ObjMaterialFix.Fix(inst, path);
                 StripColliders(inst);
             }
 

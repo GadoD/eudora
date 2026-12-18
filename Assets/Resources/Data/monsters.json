@@ -1,0 +1,831 @@
+{
+  "monsters": [
+    {
+      "type": "slime",
+      "name": "Slime",
+      "hp": 30,
+      "speed": 2.5,
+      "damage": 6,
+      "aggro": 13,
+      "attackRange": 1.5,
+      "attackCooldown": 1.2,
+      "windup": 0.35,
+      "radius": 0.7,
+      "height": 1.5
+    },
+    {
+      "type": "goblin",
+      "name": "Goblin",
+      "hp": 55,
+      "speed": 3.9,
+      "damage": 9,
+      "aggro": 16,
+      "attackRange": 1.7,
+      "attackCooldown": 1.0,
+      "windup": 0.3,
+      "radius": 0.5,
+      "height": 2.0
+    },
+    {
+      "type": "knight",
+      "name": "Cavaleiro Sombrio",
+      "hp": 140,
+      "speed": 3.3,
+      "damage": 17,
+      "aggro": 20,
+      "attackRange": 2.4,
+      "attackCooldown": 1.4,
+      "windup": 0.45,
+      "radius": 0.75,
+      "height": 3.0
+    },
+    {
+      "type": "morcego",
+      "name": "Morcego Sombrio",
+      "hp": 35,
+      "speed": 5.2,
+      "damage": 7,
+      "aggro": 18,
+      "attackRange": 1.4,
+      "attackCooldown": 0.9,
+      "windup": 0.25,
+      "radius": 0.5,
+      "height": 2.2
+    },
+    {
+      "type": "lobo",
+      "name": "Lobo Cinzento",
+      "hp": 80,
+      "speed": 5.0,
+      "damage": 12,
+      "aggro": 18,
+      "attackRange": 1.8,
+      "attackCooldown": 1.0,
+      "windup": 0.3,
+      "radius": 0.6,
+      "height": 2.2
+    },
+    {
+      "type": "orc",
+      "name": "Orc Brutal",
+      "hp": 110,
+      "speed": 3.4,
+      "damage": 14,
+      "aggro": 18,
+      "attackRange": 2.0,
+      "attackCooldown": 1.1,
+      "windup": 0.35,
+      "radius": 0.7,
+      "height": 2.6
+    },
+    {
+      "type": "golem",
+      "name": "Golem de Pedra",
+      "hp": 220,
+      "speed": 2.0,
+      "damage": 20,
+      "aggro": 16,
+      "attackRange": 2.6,
+      "attackCooldown": 1.6,
+      "windup": 0.5,
+      "radius": 0.9,
+      "height": 3.4
+    },
+    {
+      "type": "colosso",
+      "name": "Colosso das Montanhas",
+      "hp": 1200,
+      "speed": 2.6,
+      "damage": 30,
+      "aggro": 32,
+      "attackRange": 3.2,
+      "attackCooldown": 1.8,
+      "windup": 0.6,
+      "radius": 1.4,
+      "height": 5.2
+    },
+    {
+      "type": "dragao",
+      "name": "Dragão de Cinzas",
+      "hp": 1500,
+      "speed": 2.6,
+      "damage": 35,
+      "aggro": 32,
+      "attackRange": 3.4,
+      "attackCooldown": 1.8,
+      "windup": 0.6,
+      "radius": 1.6,
+      "height": 5.6
+    },
+    {
+      "type": "rainha",
+      "name": "Rainha Aranha",
+      "hp": 900,
+      "speed": 3.0,
+      "damage": 28,
+      "aggro": 28,
+      "attackRange": 2.8,
+      "attackCooldown": 1.5,
+      "windup": 0.5,
+      "radius": 1.2,
+      "height": 3.4
+    },
+    {
+      "type": "reitroll",
+      "name": "Rei Troll Ancestral",
+      "hp": 1800,
+      "speed": 2.2,
+      "damage": 38,
+      "aggro": 30,
+      "attackRange": 3.4,
+      "attackCooldown": 1.9,
+      "windup": 0.6,
+      "radius": 1.5,
+      "height": 5.0
+    },
+    {
+      "type": "esqueleto",
+      "name": "Esqueleto Guerreiro",
+      "hp": 70,
+      "speed": 3.6,
+      "damage": 11,
+      "aggro": 16,
+      "attackRange": 1.8,
+      "attackCooldown": 1.0,
+      "windup": 0.3,
+      "radius": 0.55,
+      "height": 2.2
+    },
+    {
+      "type": "bruxa",
+      "name": "Bruxa Sombria",
+      "hp": 60,
+      "speed": 3.2,
+      "damage": 14,
+      "aggro": 18,
+      "attackRange": 2.0,
+      "attackCooldown": 1.2,
+      "windup": 0.3,
+      "radius": 0.5,
+      "height": 2.4
+    },
+    {
+      "type": "aranha",
+      "name": "Aranha Gigante",
+      "hp": 90,
+      "speed": 4.4,
+      "damage": 13,
+      "aggro": 17,
+      "attackRange": 1.8,
+      "attackCooldown": 1.0,
+      "windup": 0.3,
+      "radius": 0.7,
+      "height": 2.0
+    },
+    {
+      "type": "troll",
+      "name": "Troll das Cavernas",
+      "hp": 300,
+      "speed": 2.4,
+      "damage": 24,
+      "aggro": 18,
+      "attackRange": 2.8,
+      "attackCooldown": 1.7,
+      "windup": 0.55,
+      "radius": 1.0,
+      "height": 3.8
+    },
+    {
+      "type": "javali",
+      "name": "Javali Selvagem",
+      "hp": 95,
+      "speed": 4.8,
+      "damage": 13,
+      "aggro": 17,
+      "attackRange": 1.8,
+      "attackCooldown": 1.0,
+      "windup": 0.3,
+      "radius": 0.65,
+      "height": 1.8
+    },
+    {
+      "type": "serpente",
+      "name": "Serpente do Brejo",
+      "hp": 75,
+      "speed": 4.2,
+      "damage": 15,
+      "aggro": 18,
+      "attackRange": 1.9,
+      "attackCooldown": 0.9,
+      "windup": 0.25,
+      "radius": 0.55,
+      "height": 1.6
+    },
+    {
+      "type": "minotauro",
+      "name": "Minotauro",
+      "hp": 260,
+      "speed": 3.1,
+      "damage": 22,
+      "aggro": 19,
+      "attackRange": 2.5,
+      "attackCooldown": 1.5,
+      "windup": 0.5,
+      "radius": 0.9,
+      "height": 3.4
+    },
+    {
+      "type": "necromante",
+      "name": "Necromante",
+      "hp": 130,
+      "speed": 3.0,
+      "damage": 19,
+      "aggro": 20,
+      "attackRange": 2.2,
+      "attackCooldown": 1.3,
+      "windup": 0.45,
+      "radius": 0.55,
+      "height": 2.6
+    },
+    {
+      "type": "golemgelo",
+      "name": "Golem de Gelo",
+      "hp": 300,
+      "speed": 2.1,
+      "damage": 24,
+      "aggro": 17,
+      "attackRange": 2.7,
+      "attackCooldown": 1.7,
+      "windup": 0.55,
+      "radius": 0.95,
+      "height": 3.6
+    },
+    {
+      "type": "vampiro",
+      "name": "Vampiro Menor",
+      "hp": 170,
+      "speed": 4.6,
+      "damage": 20,
+      "aggro": 21,
+      "attackRange": 2.0,
+      "attackCooldown": 1.1,
+      "windup": 0.3,
+      "radius": 0.55,
+      "height": 2.6
+    },
+    {
+      "type": "hidra",
+      "name": "Hidra do Lago",
+      "hp": 2100,
+      "speed": 2.4,
+      "damage": 36,
+      "aggro": 32,
+      "attackRange": 3.6,
+      "attackCooldown": 1.7,
+      "windup": 0.55,
+      "radius": 1.7,
+      "height": 5.4
+    },
+    {
+      "type": "lich",
+      "name": "Lich Ancestral",
+      "hp": 1600,
+      "speed": 2.8,
+      "damage": 40,
+      "aggro": 34,
+      "attackRange": 3.2,
+      "attackCooldown": 1.6,
+      "windup": 0.5,
+      "radius": 1.1,
+      "height": 4.2
+    },
+    {
+      "type": "fenix",
+      "name": "Fenix de Brasas",
+      "hp": 1750,
+      "speed": 3.4,
+      "damage": 38,
+      "aggro": 34,
+      "attackRange": 3.4,
+      "attackCooldown": 1.5,
+      "windup": 0.45,
+      "radius": 1.4,
+      "height": 4.8
+    },
+    {
+      "type": "tita",
+      "name": "Tita da Terra",
+      "hp": 2600,
+      "speed": 2.0,
+      "damage": 44,
+      "aggro": 32,
+      "attackRange": 3.8,
+      "attackCooldown": 2.0,
+      "windup": 0.7,
+      "radius": 1.9,
+      "height": 6.2
+    }
+  ],
+  "bosses": [
+    {
+      "type": "colosso",
+      "name": "Colosso das Montanhas",
+      "hp": 1200,
+      "speed": 2.6,
+      "damage": 30,
+      "position": [
+        -68,
+        -68
+      ],
+      "respawnSeconds": 90,
+      "dropsHearts": 2,
+      "dropsMana": 2
+    },
+    {
+      "type": "dragao",
+      "name": "Dragão de Cinzas",
+      "hp": 1500,
+      "speed": 2.6,
+      "damage": 35,
+      "position": [
+        68,
+        -68
+      ],
+      "respawnSeconds": 90,
+      "dropsHearts": 2,
+      "dropsMana": 2
+    },
+    {
+      "type": "rainha",
+      "name": "Rainha Aranha",
+      "hp": 900,
+      "speed": 3.0,
+      "damage": 28,
+      "position": [
+        68,
+        68
+      ],
+      "respawnSeconds": 90,
+      "dropsHearts": 2,
+      "dropsMana": 2
+    },
+    {
+      "type": "reitroll",
+      "name": "Rei Troll Ancestral",
+      "hp": 1800,
+      "speed": 2.2,
+      "damage": 38,
+      "position": [
+        -68,
+        68
+      ],
+      "respawnSeconds": 90,
+      "dropsHearts": 2,
+      "dropsMana": 2
+    },
+    {
+      "type": "hidra",
+      "name": "Hidra do Lago",
+      "hp": 2100,
+      "speed": 2.4,
+      "damage": 36,
+      "position": [
+        68,
+        68
+      ],
+      "respawnSeconds": 90,
+      "dropsHearts": 2,
+      "dropsMana": 2
+    },
+    {
+      "type": "lich",
+      "name": "Lich Ancestral",
+      "hp": 1600,
+      "speed": 2.8,
+      "damage": 40,
+      "position": [
+        68,
+        -68
+      ],
+      "respawnSeconds": 90,
+      "dropsHearts": 2,
+      "dropsMana": 2
+    },
+    {
+      "type": "fenix",
+      "name": "Fenix de Brasas",
+      "hp": 1750,
+      "speed": 3.4,
+      "damage": 38,
+      "position": [
+        -68,
+        68
+      ],
+      "respawnSeconds": 90,
+      "dropsHearts": 2,
+      "dropsMana": 2
+    },
+    {
+      "type": "tita",
+      "name": "Tita da Terra",
+      "hp": 2600,
+      "speed": 2.0,
+      "damage": 44,
+      "position": [
+        0,
+        70
+      ],
+      "respawnSeconds": 90,
+      "dropsHearts": 3,
+      "dropsMana": 3
+    }
+  ],
+  "xpGold": [
+    {
+      "type": "slime",
+      "xp": 40,
+      "gold": 5
+    },
+    {
+      "type": "goblin",
+      "xp": 60,
+      "gold": 8
+    },
+    {
+      "type": "morcego",
+      "xp": 48,
+      "gold": 6
+    },
+    {
+      "type": "lobo",
+      "xp": 72,
+      "gold": 10
+    },
+    {
+      "type": "orc",
+      "xp": 100,
+      "gold": 15
+    },
+    {
+      "type": "golem",
+      "xp": 160,
+      "gold": 25
+    },
+    {
+      "type": "knight",
+      "xp": 200,
+      "gold": 40
+    },
+    {
+      "type": "colosso",
+      "xp": 1200,
+      "gold": 500
+    },
+    {
+      "type": "esqueleto",
+      "xp": 80,
+      "gold": 12
+    },
+    {
+      "type": "bruxa",
+      "xp": 88,
+      "gold": 14
+    },
+    {
+      "type": "aranha",
+      "xp": 96,
+      "gold": 14
+    },
+    {
+      "type": "troll",
+      "xp": 240,
+      "gold": 60
+    },
+    {
+      "type": "dragao",
+      "xp": 400,
+      "gold": 600
+    },
+    {
+      "type": "rainha",
+      "xp": 250,
+      "gold": 400
+    },
+    {
+      "type": "reitroll",
+      "xp": 500,
+      "gold": 700
+    },
+    {
+      "type": "javali",
+      "xp": 85,
+      "gold": 11
+    },
+    {
+      "type": "serpente",
+      "xp": 90,
+      "gold": 13
+    },
+    {
+      "type": "minotauro",
+      "xp": 210,
+      "gold": 35
+    },
+    {
+      "type": "necromante",
+      "xp": 190,
+      "gold": 38
+    },
+    {
+      "type": "golemgelo",
+      "xp": 260,
+      "gold": 45
+    },
+    {
+      "type": "vampiro",
+      "xp": 230,
+      "gold": 42
+    },
+    {
+      "type": "hidra",
+      "xp": 650,
+      "gold": 800
+    },
+    {
+      "type": "lich",
+      "xp": 700,
+      "gold": 900
+    },
+    {
+      "type": "fenix",
+      "xp": 750,
+      "gold": 950
+    },
+    {
+      "type": "tita",
+      "xp": 900,
+      "gold": 1200
+    }
+  ],
+  "goldBy": [
+    {
+      "type": "slime",
+      "xp": 40,
+      "gold": 5
+    },
+    {
+      "type": "goblin",
+      "xp": 60,
+      "gold": 8
+    },
+    {
+      "type": "morcego",
+      "xp": 48,
+      "gold": 6
+    },
+    {
+      "type": "lobo",
+      "xp": 72,
+      "gold": 10
+    },
+    {
+      "type": "orc",
+      "xp": 100,
+      "gold": 15
+    },
+    {
+      "type": "golem",
+      "xp": 160,
+      "gold": 25
+    },
+    {
+      "type": "knight",
+      "xp": 200,
+      "gold": 40
+    },
+    {
+      "type": "colosso",
+      "xp": 1200,
+      "gold": 500
+    },
+    {
+      "type": "esqueleto",
+      "xp": 80,
+      "gold": 12
+    },
+    {
+      "type": "bruxa",
+      "xp": 88,
+      "gold": 14
+    },
+    {
+      "type": "aranha",
+      "xp": 96,
+      "gold": 14
+    },
+    {
+      "type": "troll",
+      "xp": 240,
+      "gold": 60
+    },
+    {
+      "type": "dragao",
+      "xp": 400,
+      "gold": 600
+    },
+    {
+      "type": "rainha",
+      "xp": 250,
+      "gold": 400
+    },
+    {
+      "type": "reitroll",
+      "xp": 500,
+      "gold": 700
+    },
+    {
+      "type": "javali",
+      "xp": 85,
+      "gold": 11
+    },
+    {
+      "type": "serpente",
+      "xp": 90,
+      "gold": 13
+    },
+    {
+      "type": "minotauro",
+      "xp": 210,
+      "gold": 35
+    },
+    {
+      "type": "necromante",
+      "xp": 190,
+      "gold": 38
+    },
+    {
+      "type": "golemgelo",
+      "xp": 260,
+      "gold": 45
+    },
+    {
+      "type": "vampiro",
+      "xp": 230,
+      "gold": 42
+    },
+    {
+      "type": "hidra",
+      "xp": 650,
+      "gold": 800
+    },
+    {
+      "type": "lich",
+      "xp": 700,
+      "gold": 900
+    },
+    {
+      "type": "fenix",
+      "xp": 750,
+      "gold": 950
+    },
+    {
+      "type": "tita",
+      "xp": 900,
+      "gold": 1200
+    }
+  ],
+  "hpTiers": [
+    {
+      "minLevel": 10,
+      "mult": 2
+    },
+    {
+      "minLevel": 25,
+      "mult": 3
+    },
+    {
+      "minLevel": 50,
+      "mult": 4
+    }
+  ],
+  "fixedSpots": [
+    {
+      "type": "lobo",
+      "x": -58,
+      "z": 48,
+      "hpMult": 1
+    },
+    {
+      "type": "golem",
+      "x": 58,
+      "z": -48,
+      "hpMult": 1.5
+    },
+    {
+      "type": "orc",
+      "x": 60,
+      "z": 55,
+      "hpMult": 1.2
+    },
+    {
+      "type": "morcego",
+      "x": -60,
+      "z": -30,
+      "hpMult": 1
+    },
+    {
+      "type": "lobo",
+      "x": 45,
+      "z": 62,
+      "hpMult": 2
+    },
+    {
+      "type": "golem",
+      "x": -48,
+      "z": 62,
+      "hpMult": 2
+    },
+    {
+      "type": "orc",
+      "x": -62,
+      "z": 10,
+      "hpMult": 1.5
+    },
+    {
+      "type": "morcego",
+      "x": 62,
+      "z": -10,
+      "hpMult": 1.5
+    },
+    {
+      "type": "lobo",
+      "x": -35,
+      "z": -62,
+      "hpMult": 1.5
+    },
+    {
+      "type": "orc",
+      "x": 35,
+      "z": -62,
+      "hpMult": 2
+    },
+    {
+      "type": "esqueleto",
+      "x": -55,
+      "z": -55,
+      "hpMult": 1
+    },
+    {
+      "type": "bruxa",
+      "x": 55,
+      "z": -20,
+      "hpMult": 1.5
+    },
+    {
+      "type": "aranha",
+      "x": -20,
+      "z": 60,
+      "hpMult": 1.2
+    },
+    {
+      "type": "troll",
+      "x": 65,
+      "z": 35,
+      "hpMult": 1
+    },
+    {
+      "type": "esqueleto",
+      "x": 20,
+      "z": -60,
+      "hpMult": 2
+    },
+    {
+      "type": "bruxa",
+      "x": -65,
+      "z": 30,
+      "hpMult": 2
+    }
+  ],
+  "castleKnights": [
+    {
+      "x": -10,
+      "z": -56
+    },
+    {
+      "x": 10,
+      "z": -56
+    },
+    {
+      "x": -10,
+      "z": -67
+    },
+    {
+      "x": 10,
+      "z": -67
+    },
+    {
+      "x": 0,
+      "z": -56
+    }
+  ]
+}

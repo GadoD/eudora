@@ -1,0 +1,185 @@
+# characters.mtl — materiais dos personagens e armas (cor no nome mat_RRGGBB)
+
+newmtl mat_0d0d12
+Kd 0.051 0.051 0.071
+illum 1
+
+newmtl mat_111111
+Kd 0.067 0.067 0.067
+illum 1
+
+newmtl mat_14101c
+Kd 0.078 0.063 0.110
+illum 1
+
+newmtl mat_14502a
+Kd 0.078 0.314 0.165
+illum 1
+
+newmtl mat_15101f
+Kd 0.082 0.063 0.122
+illum 1
+
+newmtl mat_15110e
+Kd 0.082 0.067 0.055
+illum 1
+
+newmtl mat_1a0f08
+Kd 0.102 0.059 0.031
+illum 1
+
+newmtl mat_1b2a30
+Kd 0.106 0.165 0.188
+illum 1
+
+newmtl mat_1c1a26
+Kd 0.110 0.102 0.149
+illum 1
+
+newmtl mat_1d1d24
+Kd 0.114 0.114 0.141
+illum 1
+
+newmtl mat_1f7a3b
+Kd 0.122 0.478 0.231
+illum 1
+
+newmtl mat_222a33
+Kd 0.133 0.165 0.200
+illum 1
+
+newmtl mat_2a2118
+Kd 0.165 0.129 0.094
+illum 1
+
+newmtl mat_2b1a12
+Kd 0.169 0.102 0.071
+illum 1
+
+newmtl mat_2b2b33
+Kd 0.169 0.169 0.200
+illum 1
+
+newmtl mat_2d1048
+Kd 0.176 0.063 0.282
+illum 1
+
+newmtl mat_2e7d32
+Kd 0.180 0.490 0.196
+illum 1
+
+newmtl mat_2e9e4f
+Kd 0.180 0.620 0.310
+illum 1
+
+newmtl mat_3a2418
+Kd 0.227 0.141 0.094
+illum 1
+
+newmtl mat_3a2a1a
+Kd 0.227 0.165 0.102
+illum 1
+
+newmtl mat_3a3a46
+Kd 0.227 0.227 0.275
+illum 1
+
+newmtl mat_4a2a80
+Kd 0.290 0.165 0.502
+illum 1
+
+newmtl mat_4a3320
+Kd 0.290 0.200 0.125
+illum 1
+
+newmtl mat_4b1f78
+Kd 0.294 0.122 0.471
+illum 1
+
+newmtl mat_555560
+Kd 0.333 0.333 0.376
+illum 1
+
+newmtl mat_5a3416
+Kd 0.353 0.204 0.086
+illum 1
+
+newmtl mat_5dff8a
+Kd 0.365 1.000 0.541
+illum 1
+
+newmtl mat_8a8a90
+Kd 0.541 0.541 0.565
+illum 1
+
+newmtl mat_aeb6c2
+Kd 0.682 0.714 0.761
+illum 1
+
+newmtl mat_b03cff
+Kd 0.690 0.235 1.000
+illum 1
+
+newmtl mat_b5651d
+Kd 0.710 0.396 0.114
+illum 1
+
+newmtl mat_b71c1c
+Kd 0.718 0.110 0.110
+illum 1
+
+newmtl mat_c8202a
+Kd 0.784 0.125 0.165
+illum 1
+
+newmtl mat_c98f62
+Kd 0.788 0.561 0.384
+illum 1
+
+newmtl mat_cfd8e0
+Kd 0.812 0.847 0.878
+illum 1
+
+newmtl mat_d4a017
+Kd 0.831 0.627 0.090
+illum 1
+
+newmtl mat_d62828
+Kd 0.839 0.157 0.157
+illum 1
+
+newmtl mat_d8d8d8
+Kd 0.847 0.847 0.847
+illum 1
+
+newmtl mat_e0b08c
+Kd 0.878 0.690 0.549
+illum 1
+
+newmtl mat_e0c070
+Kd 0.878 0.753 0.439
+illum 1
+
+newmtl mat_e8e0c8
+Kd 0.910 0.878 0.784
+illum 1
+
+newmtl mat_e9c7a4
+Kd 0.914 0.780 0.643
+illum 1
+
+newmtl mat_f0c040
+Kd 0.941 0.753 0.251
+illum 1
+
+newmtl mat_f0f0f0
+Kd 0.941 0.941 0.941
+illum 1
+
+newmtl mat_f2dccb
+Kd 0.949 0.863 0.796
+illum 1
+
+newmtl mat_ff3050
+Kd 1.000 0.188 0.314
+illum 1

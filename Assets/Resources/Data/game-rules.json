@@ -1,0 +1,121 @@
+{
+  "world": {
+    "bound": 76,
+    "safeRadius": 38,
+    "tavern": [
+      -13,
+      25
+    ],
+    "castle": [
+      0,
+      -62
+    ],
+    "castleRect": {
+      "xMin": -16,
+      "xMax": 16,
+      "zMin": -74,
+      "zMax": -50
+    }
+  },
+  "levels": {
+    "max": 999,
+    "xpNeedBase": 40,
+    "xpNeedPerLevel": 15,
+    "perLevel": "+8 HP máximo, +5 Mana máxima por nível"
+  },
+  "skills": {
+    "maxSkillLevel": 10,
+    "unlockSlot3Cost": 200,
+    "unlockSlot4Cost": 400,
+    "upgradeCostPerLevel": 100,
+    "damagePerLevel": 0.2,
+    "cooldownPerLevel": 0.08
+  },
+  "shopItems": [
+    {
+      "id": "pocao-vida",
+      "name": "Poção de Vida (+60 HP)",
+      "cost": 50,
+      "heal": 60
+    },
+    {
+      "id": "pocao-mana",
+      "name": "Poção de Mana (mana cheia)",
+      "cost": 40,
+      "manaFull": true
+    },
+    {
+      "id": "armadura",
+      "name": "Armadura (+20 HP máx)",
+      "cost": 300,
+      "maxHpBonus": 20
+    },
+    {
+      "id": "cristal-mana",
+      "name": "Cristal de Mana (+20 Mana máx)",
+      "cost": 250,
+      "maxMpBonus": 20
+    },
+    {
+      "id": "pocao-ressurreicao",
+      "name": "Poção de Ressurreição (revive todos os aliados caídos, 50% HP)",
+      "cost": 350,
+      "reviveAll": true
+    }
+  ],
+  "difficulties": [
+    {
+      "mode": "facil",
+      "playerMult": 1,
+      "monsterHp": 1,
+      "monsterDamage": 1,
+      "resets": false
+    },
+    {
+      "mode": "normal",
+      "playerMult": 1,
+      "monsterHp": 1.3,
+      "monsterDamage": 1.2,
+      "resets": false
+    },
+    {
+      "mode": "dificil",
+      "playerMult": 1,
+      "monsterHp": 1.8,
+      "monsterDamage": 1.5,
+      "resets": false
+    },
+    {
+      "mode": "extrema",
+      "playerMult": 1.8,
+      "monsterHp": 3,
+      "monsterDamage": 2.2,
+      "resets": true
+    }
+  ],
+  "castleReward": {
+    "needKills": 10,
+    "rewardGold": 1000,
+    "rewardXp": 300,
+    "chestPosition": [
+      0,
+      -58
+    ],
+    "healFull": true
+  },
+  "damageScaling": {
+    "fisico": 0.03,
+    "magico": 0.04
+  },
+  "revive": {
+    "tavernCost": 150,
+    "tavernPct": 0.5,
+    "timoteoPct": 0.4
+  },
+  "pickups": {
+    "heartHeal": 24,
+    "manaRestore": 32,
+    "radius": 1.8,
+    "lifeSeconds": 26
+  }
+}

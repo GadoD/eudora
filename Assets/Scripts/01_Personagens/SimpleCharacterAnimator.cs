@@ -45,17 +45,17 @@ public class SimpleCharacterAnimator : MonoBehaviour
         return null;
     }
 
-    public void SetMoving(bool moving) { IsMoving = moving; }
-    public void PlayAttack() { if (_attackT < 0f) _attackT = 0f; }
-    public void PlayCast(bool bothArms = false) { _castT = 0f; _castBoth = bothArms; }
-    public void PlayJump() { if (_jumpT < 0f) _jumpT = 0f; }
+    public virtual void SetMoving(bool moving) { IsMoving = moving; }
+    public virtual void PlayAttack() { if (_attackT < 0f) _attackT = 0f; }
+    public virtual void PlayCast(bool bothArms = false) { _castT = 0f; _castBoth = bothArms; }
+    public virtual void PlayJump() { if (_jumpT < 0f) _jumpT = 0f; }
 
     static void Rot(Transform t, float x, float y = 0f, float z = 0f)
     {
         if (t != null) t.localRotation = Quaternion.Euler(x, y, z);
     }
 
-    void Update()
+    protected virtual void Update()
     {
         float attack = 0f, cast = 0f, jump = 0f;
         if (_attackT >= 0f)

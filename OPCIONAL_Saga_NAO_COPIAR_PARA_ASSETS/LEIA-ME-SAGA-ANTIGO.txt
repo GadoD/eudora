@@ -1,0 +1,31 @@
+SAGA RPG - personagens com rig, equipamentos e inventário
+
+IMPORTANTE: apague do projeto a pasta SagaRPG antiga antes de importar esta.
+
+PARA ANIMAR
+- Use os arquivos de Personagens_com_rig (já vêm com o equipamento padrão).
+- Arraste um .fbx para a cena e abra os filhos na Hierarchy.
+- Window > Animation > Animation > Create, aperte o botão de gravar e
+  gire os ossos.
+
+OSSOS
+Quadril
+  Tronco
+    Pescoco > Cabeca
+    Braco_E > Antebraco_E > Mao_E
+    Braco_D > Antebraco_D > Mao_D
+    Capa
+  Coxa_E > Canela_E > Pe_E
+  Coxa_D > Canela_D > Pe_D
+
+TESTE RÁPIDO
+Coloque o componente TesteDeRig no personagem e aperte Play.
+
+INVENTÁRIO
+Objeto vazio + componente TelaInventario + Play. Tecla I abre/fecha.
+
+LIMITES
+- Rig rígido: cada peça gira inteira com o osso, sem a malha dobrar.
+- Use o tipo de animação Generic. Humanoid e Mixamo não foram preparados.
+- As vestes longas de Timóteo e Francisca ficam presas ao quadril, então
+  as pernas podem atravessar o tecido em passos largos.

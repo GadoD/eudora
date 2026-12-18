@@ -1,0 +1,15 @@
+FBX Saga ANTIGOS — NAO copiar para Assets no uso normal.
+
+Por que foram aposentados na v22:
+- Nao tem skinning (0 deformers): sao pecas rigidas penduradas em ossos.
+- A escala esta declarada em centimetros (UnitScaleFactor 100) mas as
+  medidas estao em metros — no Blender/Unity o esqueleto abre bugado,
+  minusculo ou deslocado da malha.
+- A arma vem embutida na malha (Arma_Mao_D/E dentro do FBX).
+
+O padrao agora e o rig limpo: Assets/Models/Rig (malha sem arma) +
+Assets/Models/Armas (armas separadas) + ossos nomeados do Montar Tudo.
+
+Se mesmo assim quiser testar o Saga: copie esta pasta para
+Assets/Opcional_Saga_NAO_USADO e rode o menu
+Destino Cruzado > OPCIONAL Montar Personagens (Saga FBX antigo).

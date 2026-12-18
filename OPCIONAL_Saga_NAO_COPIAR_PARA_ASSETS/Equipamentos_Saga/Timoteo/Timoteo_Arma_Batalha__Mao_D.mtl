@@ -1,0 +1,21 @@
+newmtl Timoteo_Arma_Batalha__Mao_D_dourado
+Kd 0.788 0.604 0.180
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl Timoteo_Arma_Batalha__Mao_D_osso
+Kd 0.847 0.812 0.706
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl Timoteo_Arma_Batalha__Mao_D_vinho
+Kd 0.431 0.094 0.141
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+

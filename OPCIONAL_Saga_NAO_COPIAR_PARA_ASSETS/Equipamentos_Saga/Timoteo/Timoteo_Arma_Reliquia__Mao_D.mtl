@@ -1,0 +1,14 @@
+newmtl Timoteo_Arma_Reliquia__Mao_D_dourado
+Kd 0.788 0.604 0.180
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl Timoteo_Arma_Reliquia__Mao_D_roxo
+Kd 0.294 0.165 0.420
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+

@@ -1,0 +1,14 @@
+newmtl Paulo_Armadura_Reliquia__Tronco_ciano
+Kd 0.157 0.784 0.847
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl Paulo_Armadura_Reliquia__Tronco_dourado
+Kd 0.788 0.604 0.180
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+

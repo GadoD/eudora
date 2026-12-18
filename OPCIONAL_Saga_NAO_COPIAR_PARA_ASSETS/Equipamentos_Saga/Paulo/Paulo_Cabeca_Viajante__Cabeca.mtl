@@ -1,0 +1,21 @@
+newmtl Paulo_Cabeca_Viajante__Cabeca_ciano
+Kd 0.157 0.784 0.847
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl Paulo_Cabeca_Viajante__Cabeca_couro
+Kd 0.420 0.259 0.149
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl Paulo_Cabeca_Viajante__Cabeca_roxo
+Kd 0.294 0.165 0.420
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+

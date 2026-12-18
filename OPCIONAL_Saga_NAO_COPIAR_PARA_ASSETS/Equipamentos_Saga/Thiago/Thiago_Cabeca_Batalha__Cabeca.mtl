@@ -1,0 +1,21 @@
+newmtl Thiago_Cabeca_Batalha__Cabeca_aco
+Kd 0.604 0.631 0.671
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl Thiago_Cabeca_Batalha__Cabeca_grafite
+Kd 0.200 0.196 0.227
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl Thiago_Cabeca_Batalha__Cabeca_vermelho
+Kd 0.639 0.125 0.165
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+

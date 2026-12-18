@@ -1,0 +1,14 @@
+newmtl Paulo_Armadura_Viajante__Quadril_ciano
+Kd 0.157 0.784 0.847
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl Paulo_Armadura_Viajante__Quadril_couro
+Kd 0.420 0.259 0.149
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+

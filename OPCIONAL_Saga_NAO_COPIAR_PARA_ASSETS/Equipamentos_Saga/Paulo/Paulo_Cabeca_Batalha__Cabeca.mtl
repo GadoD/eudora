@@ -1,0 +1,21 @@
+newmtl Paulo_Cabeca_Batalha__Cabeca_aco
+Kd 0.604 0.631 0.671
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl Paulo_Cabeca_Batalha__Cabeca_grafite
+Kd 0.200 0.196 0.227
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl Paulo_Cabeca_Batalha__Cabeca_roxo
+Kd 0.294 0.165 0.420
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+

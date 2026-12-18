@@ -1,0 +1,21 @@
+newmtl Thiago_Arma_Reliquia__Mao_D_couro
+Kd 0.420 0.259 0.149
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl Thiago_Arma_Reliquia__Mao_D_grafite
+Kd 0.200 0.196 0.227
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl Thiago_Arma_Reliquia__Mao_D_vermelho
+Kd 0.639 0.125 0.165
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+

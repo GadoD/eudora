@@ -1,0 +1,21 @@
+newmtl Thiago_Cabeca_Viajante__Cabeca_couro
+Kd 0.420 0.259 0.149
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl Thiago_Cabeca_Viajante__Cabeca_preto
+Kd 0.110 0.106 0.125
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl Thiago_Cabeca_Viajante__Cabeca_vermelho
+Kd 0.639 0.125 0.165
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
